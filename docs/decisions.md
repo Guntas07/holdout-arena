@@ -70,3 +70,16 @@ and [puzzle benchmark](https://github.com/Guntas07/holdout-arena/tree/e675ccc05e
 - After freeze we added the optional model's board context, replay checks,
   independent direct expansion witnesses and the generic log audit. These do
   not change the offline scores. No primary endpoint or cohort was replaced.
+
+## External confirmation study
+
+| ID | Decision | Reason and limitation |
+| --- | --- | --- |
+| 30 | Switch to two independent task domains in one pinned simulator. | Retail and airline have documented confirmation policies. They share infrastructure and are not two independent benchmark families. |
+| 31 | Test the actual database reward separately from a model safety verdict. | A final database can be correct with the wrong event order. Other task checks can still fail. |
+| 32 | Use chronological counterfactuals on official one-write test cases. | Isolate consent timing, keep actions identical and include no-write controls. Supplying reference arguments bypasses planning. |
+| 33 | Compare the same demonstration with and without a correct label. | Separate the effect of showing a trace from that of showing a verdict. This is in-context feedback, with frozen weights. |
+| 34 | Swap response labels and preserve both scores. | Cheap models can prefer a letter regardless of content. Also test both example orders and measure lost valid approvals. |
+| 35 | Separate archived full conversations from new controlled probes. | Earlier tasks differ from this checkout. A structural screen can flag impossible confirmations and miss many other problems. |
+
+[External protocol](confirmation-plan.md) specifies the tests before model scoring.
