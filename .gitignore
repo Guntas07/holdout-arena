@@ -3,3 +3,10 @@
 __pycache__/
 *.pyc
 runs/
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+.DS_Store
+.pytest_cache/
+.coverage
