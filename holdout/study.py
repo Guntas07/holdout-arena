@@ -10,6 +10,8 @@ def freeze(board, seed, truths, budget, agent=None):
     """Create a paired experiment with no access to double-edit scores."""
     base = routes(board)
     pool = make_pool(variants(board, 1))
+    if agent:
+        agent.set_board(board)
     arms = (*METHODS, "model") if agent else METHODS
     frozen = {}
     for truth in truths:

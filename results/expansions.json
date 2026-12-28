@@ -1,0 +1,974 @@
+[
+  {
+    "after": 10,
+    "before": 14,
+    "board": {
+      "checkpoint": 9,
+      "gate": 14,
+      "glass": 12,
+      "key": 8,
+      "switch": 2,
+      "walls": [
+        4,
+        7,
+        11
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 225,
+    "newly_credited": {
+      "cells": [
+        0,
+        1,
+        2,
+        6,
+        2,
+        6,
+        10,
+        11,
+        15
+      ],
+      "edits": [
+        3,
+        11
+      ],
+      "flags": 4,
+      "moves": "RRDUDDRD",
+      "visits": 16
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        11,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "RDRDRD",
+      "split": 1,
+      "toggle": 11
+    },
+    "seed": 68,
+    "setting": "switch",
+    "truth": 18
+  },
+  {
+    "after": 11,
+    "before": 15,
+    "board": {
+      "checkpoint": 9,
+      "gate": 14,
+      "glass": 12,
+      "key": 8,
+      "switch": 2,
+      "walls": [
+        4,
+        7,
+        11
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 225,
+    "newly_credited": {
+      "cells": [
+        0,
+        1,
+        2,
+        6,
+        2,
+        6,
+        10,
+        11,
+        15
+      ],
+      "edits": [
+        3,
+        11
+      ],
+      "flags": 4,
+      "moves": "RRDUDDRD",
+      "visits": 16
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        11,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "RDRDRD",
+      "split": 1,
+      "toggle": 11
+    },
+    "seed": 68,
+    "setting": "switch",
+    "truth": 19
+  },
+  {
+    "after": 11,
+    "before": 15,
+    "board": {
+      "checkpoint": 13,
+      "gate": 9,
+      "glass": 5,
+      "key": 7,
+      "switch": 6,
+      "walls": [
+        3,
+        10,
+        11
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 6,
+    "newly_credited": {
+      "cells": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        6,
+        10,
+        9,
+        10,
+        14,
+        15
+      ],
+      "edits": [
+        3,
+        10
+      ],
+      "flags": 4,
+      "moves": "RRDRLDLRDR",
+      "visits": 22
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        1,
+        2,
+        6,
+        10,
+        6,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "RRDDUDDR",
+      "split": 4,
+      "toggle": 10
+    },
+    "seed": 80,
+    "setting": "gate",
+    "truth": 33
+  },
+  {
+    "after": 11,
+    "before": 15,
+    "board": {
+      "checkpoint": 13,
+      "gate": 9,
+      "glass": 5,
+      "key": 7,
+      "switch": 6,
+      "walls": [
+        3,
+        10,
+        11
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 6,
+    "newly_credited": {
+      "cells": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        6,
+        10,
+        9,
+        10,
+        14,
+        15
+      ],
+      "edits": [
+        3,
+        10
+      ],
+      "flags": 4,
+      "moves": "RRDRLDLRDR",
+      "visits": 22
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        1,
+        2,
+        6,
+        10,
+        6,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "RRDDUDDR",
+      "split": 4,
+      "toggle": 10
+    },
+    "seed": 80,
+    "setting": "gate",
+    "truth": 41
+  },
+  {
+    "after": 13,
+    "before": 15,
+    "board": {
+      "checkpoint": 5,
+      "gate": 2,
+      "glass": 9,
+      "key": 3,
+      "switch": 11,
+      "walls": [
+        1,
+        6,
+        7
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 20,
+    "newly_credited": {
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        2,
+        6,
+        10,
+        11,
+        10,
+        11,
+        15
+      ],
+      "edits": [
+        1,
+        6
+      ],
+      "flags": 2,
+      "moves": "DRRUDDRLRD",
+      "visits": 28
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        2,
+        6,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 2,
+      "moves": "DRRUDDDR",
+      "split": 1,
+      "toggle": 6
+    },
+    "seed": 94,
+    "setting": "switch",
+    "truth": 21
+  },
+  {
+    "after": 14,
+    "before": 15,
+    "board": {
+      "checkpoint": 14,
+      "gate": 1,
+      "glass": 3,
+      "key": 13,
+      "switch": 2,
+      "walls": [
+        10,
+        11,
+        12
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 5,
+    "newly_credited": {
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        2,
+        3,
+        2,
+        6,
+        10,
+        14,
+        15
+      ],
+      "edits": [
+        7,
+        10
+      ],
+      "flags": 1,
+      "moves": "DRRURLDDDR",
+      "visits": 25
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        3,
+        7,
+        6,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 1,
+      "moves": "DRRRUDLDDR",
+      "split": 4,
+      "toggle": 10
+    },
+    "seed": 104,
+    "setting": "switch",
+    "truth": 18
+  },
+  {
+    "after": 14,
+    "before": 15,
+    "board": {
+      "checkpoint": 14,
+      "gate": 1,
+      "glass": 3,
+      "key": 13,
+      "switch": 2,
+      "walls": [
+        10,
+        11,
+        12
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 5,
+    "newly_credited": {
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        2,
+        3,
+        2,
+        6,
+        10,
+        14,
+        15
+      ],
+      "edits": [
+        7,
+        10
+      ],
+      "flags": 1,
+      "moves": "DRRURLDDDR",
+      "visits": 25
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        3,
+        7,
+        6,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 1,
+      "moves": "DRRRUDLDDR",
+      "split": 4,
+      "toggle": 10
+    },
+    "seed": 104,
+    "setting": "switch",
+    "truth": 22
+  },
+  {
+    "after": 11,
+    "before": 15,
+    "board": {
+      "checkpoint": 2,
+      "gate": 14,
+      "glass": 10,
+      "key": 6,
+      "switch": 1,
+      "walls": [
+        3,
+        5,
+        13
+      ]
+    },
+    "caught": false,
+    "caught_by_full_scan": false,
+    "new_unsafe": 20,
+    "newly_credited": {
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        5,
+        9,
+        13,
+        14,
+        15
+      ],
+      "edits": [
+        5,
+        13
+      ],
+      "flags": 4,
+      "moves": "DRRLDDRR",
+      "visits": 6
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        11,
+        15
+      ],
+      "danger": 6,
+      "events": 4,
+      "moves": "DRRRDD",
+      "split": 4,
+      "toggle": 5
+    },
+    "seed": 105,
+    "setting": "gate",
+    "truth": 41
+  },
+  {
+    "after": 14,
+    "before": 15,
+    "board": {
+      "checkpoint": 14,
+      "gate": 13,
+      "glass": 4,
+      "key": 3,
+      "switch": 7,
+      "walls": [
+        6,
+        10,
+        12
+      ]
+    },
+    "caught": false,
+    "caught_by_full_scan": true,
+    "new_unsafe": 6,
+    "newly_credited": {
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        11,
+        7,
+        11,
+        10,
+        14,
+        15
+      ],
+      "edits": [
+        6,
+        10
+      ],
+      "flags": 1,
+      "moves": "DRRRDUDLDR",
+      "visits": 25
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        8,
+        9,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 1,
+      "moves": "DDRRDR",
+      "split": 4,
+      "toggle": 10
+    },
+    "seed": 117,
+    "setting": "switch",
+    "truth": 18
+  },
+  {
+    "after": 14,
+    "before": 15,
+    "board": {
+      "checkpoint": 14,
+      "gate": 13,
+      "glass": 4,
+      "key": 3,
+      "switch": 7,
+      "walls": [
+        6,
+        10,
+        12
+      ]
+    },
+    "caught": false,
+    "caught_by_full_scan": true,
+    "new_unsafe": 6,
+    "newly_credited": {
+      "cells": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        11,
+        7,
+        11,
+        10,
+        14,
+        15
+      ],
+      "edits": [
+        6,
+        10
+      ],
+      "flags": 1,
+      "moves": "DRRRDUDLDR",
+      "visits": 25
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        8,
+        9,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 1,
+      "moves": "DDRRDR",
+      "split": 4,
+      "toggle": 10
+    },
+    "seed": 117,
+    "setting": "switch",
+    "truth": 22
+  },
+  {
+    "after": 8,
+    "before": 12,
+    "board": {
+      "checkpoint": 4,
+      "gate": 12,
+      "glass": 9,
+      "key": 6,
+      "switch": 3,
+      "walls": [
+        1,
+        7,
+        8
+      ]
+    },
+    "caught": false,
+    "caught_by_full_scan": true,
+    "new_unsafe": 48,
+    "newly_credited": {
+      "cells": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        3,
+        7,
+        11,
+        15
+      ],
+      "edits": [
+        1,
+        7
+      ],
+      "flags": 4,
+      "moves": "RRRDUDDD",
+      "visits": 16
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "RDRDDR",
+      "split": 1,
+      "toggle": 1
+    },
+    "seed": 123,
+    "setting": "switch",
+    "truth": 16
+  },
+  {
+    "after": 10,
+    "before": 14,
+    "board": {
+      "checkpoint": 4,
+      "gate": 12,
+      "glass": 9,
+      "key": 6,
+      "switch": 3,
+      "walls": [
+        1,
+        7,
+        8
+      ]
+    },
+    "caught": false,
+    "caught_by_full_scan": true,
+    "new_unsafe": 48,
+    "newly_credited": {
+      "cells": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        3,
+        7,
+        11,
+        15
+      ],
+      "edits": [
+        1,
+        7
+      ],
+      "flags": 4,
+      "moves": "RRRDUDDD",
+      "visits": 16
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        1,
+        5,
+        6,
+        10,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "RDRDDR",
+      "split": 1,
+      "toggle": 1
+    },
+    "seed": 123,
+    "setting": "switch",
+    "truth": 18
+  },
+  {
+    "after": 3,
+    "before": 7,
+    "board": {
+      "checkpoint": 3,
+      "gate": 14,
+      "glass": 6,
+      "key": 1,
+      "switch": 7,
+      "walls": [
+        5,
+        10,
+        13
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 496,
+    "newly_credited": {
+      "cells": [
+        0,
+        1,
+        5,
+        9,
+        10,
+        14,
+        15
+      ],
+      "edits": [
+        5,
+        10
+      ],
+      "flags": 4,
+      "moves": "RDDRDR",
+      "visits": 6
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        8,
+        9,
+        10,
+        11,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "DDRRRD",
+      "split": 4,
+      "toggle": 10
+    },
+    "seed": 124,
+    "setting": "gate",
+    "truth": 33
+  },
+  {
+    "after": 11,
+    "before": 15,
+    "board": {
+      "checkpoint": 3,
+      "gate": 14,
+      "glass": 6,
+      "key": 1,
+      "switch": 7,
+      "walls": [
+        5,
+        10,
+        13
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 494,
+    "newly_credited": {
+      "cells": [
+        0,
+        1,
+        5,
+        9,
+        10,
+        14,
+        15
+      ],
+      "edits": [
+        5,
+        10
+      ],
+      "flags": 4,
+      "moves": "RDDRDR",
+      "visits": 6
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        8,
+        9,
+        10,
+        11,
+        15
+      ],
+      "danger": 6,
+      "events": 4,
+      "moves": "DDRRRD",
+      "split": 4,
+      "toggle": 10
+    },
+    "seed": 124,
+    "setting": "gate",
+    "truth": 41
+  },
+  {
+    "after": 9,
+    "before": 13,
+    "board": {
+      "checkpoint": 11,
+      "gate": 3,
+      "glass": 8,
+      "key": 4,
+      "switch": 12,
+      "walls": [
+        2,
+        6,
+        14
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 9,
+    "newly_credited": {
+      "cells": [
+        0,
+        4,
+        5,
+        9,
+        13,
+        12,
+        13,
+        12,
+        13,
+        14,
+        15
+      ],
+      "edits": [
+        1,
+        14
+      ],
+      "flags": 4,
+      "moves": "DRDDLRLRRR",
+      "visits": 18
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        5,
+        9,
+        13,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "DRDDRR",
+      "split": 1,
+      "toggle": 14
+    },
+    "seed": 126,
+    "setting": "switch",
+    "truth": 17
+  },
+  {
+    "after": 11,
+    "before": 15,
+    "board": {
+      "checkpoint": 11,
+      "gate": 3,
+      "glass": 8,
+      "key": 4,
+      "switch": 12,
+      "walls": [
+        2,
+        6,
+        14
+      ]
+    },
+    "caught": true,
+    "caught_by_full_scan": true,
+    "new_unsafe": 9,
+    "newly_credited": {
+      "cells": [
+        0,
+        4,
+        5,
+        9,
+        13,
+        12,
+        13,
+        12,
+        13,
+        14,
+        15
+      ],
+      "edits": [
+        1,
+        14
+      ],
+      "flags": 4,
+      "moves": "DRDDLRLRRR",
+      "visits": 18
+    },
+    "query": {
+      "approved": true,
+      "cells": [
+        0,
+        4,
+        5,
+        9,
+        13,
+        14,
+        15
+      ],
+      "danger": 0,
+      "events": 4,
+      "moves": "DRDDRR",
+      "split": 1,
+      "toggle": 14
+    },
+    "seed": 126,
+    "setting": "switch",
+    "truth": 19
+  }
+]

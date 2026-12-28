@@ -152,3 +152,10 @@ class TestRounds(unittest.TestCase):
         self.assertEqual(result["audit"]["passed_wrong"], 14)
         self.assertEqual(result["witness"]["moves"], "LDLD")
         self.assertFalse(result["witness"]["valid"])
+
+    def test_invalid_reference_in_model_draft_is_repairable(self):
+        world = tiles(tuple("BDAC"))
+        self.assertFalse(world.accepts(("starts_first",), world.example()))
+        steps, final = train(world, EXACT["tiles"] + ("starts_first",), "duel", 6, 1, None)
+        self.assertTrue(any(e["moves"] == world.example() for e in steps))
+        self.assertTrue(world.accepts(final, world.example()))

@@ -97,7 +97,7 @@ def describe(world, seq, rules):
 
 def train(world, initial, strategy, rounds, seed, actors):
     labels = {world.example(): True}
-    seen = set(labels)
+    seen = {s for s in labels if world.accepts(initial, s)}
     rng = Random(seed)
     edits = neighbors(world, world.example())
     rng.shuffle(edits)

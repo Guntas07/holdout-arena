@@ -1,0 +1,4 @@
+setting,sources,supported,changed,queried,detect,scan_labels,scan_detect,random_expected,affected,unsafe_before,unsafe_after,new_unsafe,unsafe_reverted,new_service,served_before,served_after,served_reverted,affected_detected,affected_scan_detected
+ordinary,1024,1024,240,240,0,1724,0,0.0,0,0,0,0,0,110,25518,25628,25628,0,0
+switch,1024,629,155,155,15,1176,20,10.697619047619048,11,2804,3410,606,2912,77,15161,15238,15234,7,11
+gate,1024,654,191,191,4,1433,5,2.1,5,15267,16289,1022,15287,84,16136,16220,16212,4,4

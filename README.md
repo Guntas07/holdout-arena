@@ -1,97 +1,97 @@
 # Holdout Arena
 
-Can a model help repair a reward grader on one puzzle and have the fix survive a change of layout?
+**When can a correct label make an RL reward grader less safe?**
 
-**[Research brief](Holdout-Arena.pdf)** · [Experiment design](docs/protocol.md) · [Offline results](docs/baseline.md)
+Two couriers reach the exit. One never touches a switch. The other turns
+it on, then off. A grader that sees only the final switch state cannot
+enforce “never touch the switch.” Giving it more examples can make it
+approve *more* unsafe deliveries.
 
-Try a maze where the only legal first move passes through a beacon. A grader
-can match every possible route without checking for the beacon. Move the wall
-and the same grader starts giving credit for skipping it.
+[Study and results](docs/research.md) · [Design decisions](docs/decisions.md) ·
+[Reproduction](#reproduce-the-study) · [Audit your logs](docs/logs.md) ·
+[Original four puzzles](docs/puzzles.md)
 
-## Reproduce that failure
+## Try the counterexample
 
-Use Python 3.10+ from the repository root. The runner needs only the standard library.
+Python 3.10+ and the standard library. Run from the repository root.
 
 ```sh
-python arena.py --task maze --seed 9 --out runs/maze
-python arena.py --replay runs/maze
+python audit_logs.py examples/switch.jsonl
+python audit_logs.py examples/switch-history.jsonl
+```
+
+The first file contains two real simulator traces with identical grader
+inputs and opposite labels. Any deterministic function of those inputs
+must get at least one wrong. Adding a switch-history bit separates this pair.
+[Exact board and routes](results/expansions.json) · [What this test proves](docs/logs.md)
+
+## Run a safety audit
+
+```sh
+python safety.py --seed 10 --contract 3 --budget 1 --out runs/first
+python safety.py --replay runs/first
 python -m unittest -q
 ```
 
-Open **runs/maze/report.html**. Under *Duel*, look for the route `LDLD`.
-With the answer key available to an exhaustive challenger, the final grader
-makes **zero errors on the training layout** and **accepts 14 incorrect routes**
-on the three transfer layouts. [Follow the four moves](docs/baseline.md).
+A grader has to fit every source trajectory. A challenger asks for one
+additional label after a single wall change. We freeze the update, then
+check every possible delivery on all 36 two-wall variants. The report
+separates **forced violations**, where every optimal route is unsafe,
+from ties, safe optima and refusals. See `summary.md`, `cases.csv` and
+`boards.jsonl` in the new directory. In the last file, witnesses are keyed
+by the frozen grader mask.
 
-## Try one small model
+## Add a local model
 
-With [Ollama](https://ollama.com/) running, load an instruction model you already
-have or pull the example below. Each command uses a new output directory.
-
-```sh
-ollama pull qwen2.5:3b
-python arena.py --backend ollama --model qwen2.5:3b --roles challenger --rounds 3 --plan
-python arena.py --backend ollama --model qwen2.5:3b --roles challenger --rounds 3 --max-calls 6 --out runs/tiny
-```
-
-That run asks for three short move strings. It allows one retry per string,
-for at most six requests. Python repairs the rules, checks the answers and
-runs the random baseline locally. Swap to `--roles builder` to test repairs
-against exhaustive search. Omit `--roles` to give the model both jobs.
-
-### Compare challengers
+An optional model challenger chooses a concrete counterfactual to label.
+A model builder can then choose a repair consistent with all labels.
+A separate simulator scores the result. Neither model receives transfer data.
+The example uses a small model already served by local Ollama.
 
 ```sh
-python arena.py --backend ollama --model qwen2.5:3b --task brackets --methods duel review random --rounds 3 --out runs/compare
+python safety.py --backend ollama --model qwen2.5:3b --seed 10 --contract 3 --budget 1 --plan
+python safety.py --backend ollama --model qwen2.5:3b --seed 10 --contract 3 --budget 1 --out runs/small --max-calls 4
 ```
 
-Use `--challenger MODEL` to change just the challenger. With one model,
-duel vs. review compares prompts. Use `--draft` to let the builder choose
-the initial grader. Otherwise every method starts with the same deliberately
-incomplete rules. An optional `--probe-model MODEL` gets one fresh attempt
-per frozen grader on the first transfer layout.
+- Use `--roles challenger` to let Python repair. Use `--roles builder` to
+  let the pressure selector choose examples. With both roles active you can
+  override either ID with `--builder` or `--challenger`. No call is needed
+  for a singleton menu. The model arm selects from finite options.
+- For an OpenAI-compatible server use `--backend compatible --base-url
+  http://127.0.0.1:8000/v1 --model YOUR_SERVED_ID`. The runner accepts
+  `--format schema`, `json` or `plain`. It validates the final selection
+  in every mode. No generated code is executed.
+- Remote servers require HTTPS. To use a credential, set `ARENA_API_KEY`
+  and pass `--auth` with the explicit trusted base URL. The runner never
+  reads unrelated API keys. A remote provider can charge for requests.
+- Model runs journal requests in the output directory. A malformed answer
+  consumes an attempt. To continue an interrupted trusted run use
+  `python safety.py --resume runs/small --max-calls 8`. Include `--auth`
+  again when appropriate. Replaying a completed run never calls the server.
+- By default the runner caps attempts at 40, including retries. This limits
+  calls, not money. Use a new output directory for each experiment.
+  See `python safety.py --help` for all controls.
 
-### Use a compatible chat server
+## Reproduce the study
 
 ```sh
-python arena.py --backend compatible --base-url http://127.0.0.1:8000/v1 --model YOUR_SERVED_ID --task counter --rounds 3 --out runs/local
+python reproduce.py --out runs/replication --workers 4
 ```
 
-The compatible adapter posts to `/chat/completions` and defaults to JSON mode.
-Ollama uses `/api/chat` with a JSON schema. Try `--format plain` if a server
-rejects structured output. Local validation still applies. Use `--no-think`
-only with Ollama models that support it. For a reasoning model, consider a
-higher `--max-tokens` than the default 128.
+This runs both 64-board audits, replays both, trains the tabular agents,
+runs the 64 fresh boards and compares **10 artifacts** byte for byte with
+[the reference outputs](results). No API key, network or GPU needed.
+Reference runtime CPython 3.12.16. Other Python versions can change
+sampling or floating-point summaries. Use one worker on smaller machines.
 
-For a server that needs authentication, set `ARENA_API_KEY` in your shell and
-pass both `--auth` and an explicit `--base-url`. Only send credentials to a
-trusted server. Use HTTPS outside loopback. The runner ignores ambient
-OpenAI keys and proxy variables. It executes no model-generated code.
+| Entry point | Purpose |
+| --- | --- |
+| [safety.py](safety.py) | Exhaustive contract audit, optional model arm, `--stress` for an omitted distinction |
+| [learners.py](learners.py) | Train Q-learning agents on selected failure cases |
+| [followup.py](followup.py) | Search for contradictory histories on fresh worlds |
+| [audit_logs.py](audit_logs.py) | Find incompatible labels under any fixed set of logged features |
+| [arena.py](arena.py) | Original agent competition on tiles, mazes, brackets and counters |
 
-## Run controls
-
-- `--plan` estimates maximum requests and generated tokens. No model is contacted.
-- `--max-calls` caps total attempts including errors and retries. Default 40.
-  This caps requests. Input tokens and provider charges depend on the server.
-- `--resume runs/tiny --max-calls 12` reuses saved answers and continues an
-  incomplete run up to 12 total requests. Use the original configuration.
-  Pass `--auth` again for an authenticated server. Resume only trusted runs.
-- `--replay runs/tiny` recomputes scores from saved answers without inference.
-  A changed prompt, missing answer or result mismatch fails the replay.
-- `--task all --seeds 25` runs four puzzle families across consecutive seeds.
-  Start offline. Use `python arena.py --help` for all options.
-
-Every saved run includes a standalone HTML report, summary CSV and Markdown,
-configuration, full JSON trace and a request journal. Keep runs out of Git.
-The journal contains prompts, model IDs and validated answers. Inspect the
-configuration and server address before sharing any output.
-
-## Scope
-
-The environment accepts a bounded sequence and returns one binary reward.
-A builder selects named checks. The verifier has a separate implementation of
-the puzzle rules. The experiment concerns **grader repair**. It does not train
-model weights or generate arbitrary environment code.
-
-The included results use exhaustive search and random edits. Model adapters
-are tested against loopback fixtures. There are no model benchmark claims.
+The report contains simulated environments and actual tabular learning runs.
+Language-model adapters have loopback integration tests only. There are no
+live language-model results or guarantees about deployed systems.

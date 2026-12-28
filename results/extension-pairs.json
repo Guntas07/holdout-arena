@@ -1,0 +1,599 @@
+[
+  {
+    "board": {
+      "checkpoint": 9,
+      "gate": 14,
+      "glass": 12,
+      "key": 8,
+      "switch": 2,
+      "walls": [
+        4,
+        7,
+        11
+      ]
+    },
+    "negative": {
+      "edits": [
+        11
+      ],
+      "flags": 0,
+      "moves": "RRDUDDLRRD",
+      "visits": 24
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "RDDLRDRR",
+      "visits": 14
+    },
+    "seed": 68,
+    "setting": "switch",
+    "truth": 18
+  },
+  {
+    "board": {
+      "checkpoint": 9,
+      "gate": 14,
+      "glass": 12,
+      "key": 8,
+      "switch": 2,
+      "walls": [
+        4,
+        7,
+        11
+      ]
+    },
+    "negative": {
+      "edits": [
+        11
+      ],
+      "flags": 0,
+      "moves": "RRDUDDLRRD",
+      "visits": 24
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "RDDLRDRR",
+      "visits": 14
+    },
+    "seed": 68,
+    "setting": "switch",
+    "truth": 19
+  },
+  {
+    "board": {
+      "checkpoint": 13,
+      "gate": 9,
+      "glass": 5,
+      "key": 7,
+      "switch": 6,
+      "walls": [
+        3,
+        10,
+        11
+      ]
+    },
+    "negative": {
+      "edits": [
+        10
+      ],
+      "flags": 0,
+      "moves": "RRDRLDLDRR",
+      "visits": 30
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DDDRRR",
+      "visits": 8
+    },
+    "seed": 80,
+    "setting": "gate",
+    "truth": 33
+  },
+  {
+    "board": {
+      "checkpoint": 13,
+      "gate": 9,
+      "glass": 5,
+      "key": 7,
+      "switch": 6,
+      "walls": [
+        3,
+        10,
+        11
+      ]
+    },
+    "negative": {
+      "edits": [
+        10
+      ],
+      "flags": 0,
+      "moves": "RRDRLDLDRR",
+      "visits": 30
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DDDRRR",
+      "visits": 8
+    },
+    "seed": 80,
+    "setting": "gate",
+    "truth": 41
+  },
+  {
+    "board": {
+      "checkpoint": 5,
+      "gate": 10,
+      "glass": 2,
+      "key": 13,
+      "switch": 3,
+      "walls": [
+        6,
+        8,
+        14
+      ]
+    },
+    "negative": {
+      "edits": [
+        6
+      ],
+      "flags": 0,
+      "moves": "DRRRUDUDDD",
+      "visits": 24
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DRDDURRD",
+      "visits": 14
+    },
+    "seed": 89,
+    "setting": "switch",
+    "truth": 17
+  },
+  {
+    "board": {
+      "checkpoint": 5,
+      "gate": 10,
+      "glass": 2,
+      "key": 13,
+      "switch": 3,
+      "walls": [
+        6,
+        8,
+        14
+      ]
+    },
+    "negative": {
+      "edits": [
+        6
+      ],
+      "flags": 0,
+      "moves": "DRRRUDUDDD",
+      "visits": 24
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DRDDURRD",
+      "visits": 14
+    },
+    "seed": 89,
+    "setting": "switch",
+    "truth": 19
+  },
+  {
+    "board": {
+      "checkpoint": 11,
+      "gate": 3,
+      "glass": 2,
+      "key": 10,
+      "switch": 12,
+      "walls": [
+        7,
+        8,
+        9
+      ]
+    },
+    "negative": {
+      "edits": [
+        8
+      ],
+      "flags": 4,
+      "moves": "DDDRLRRR",
+      "visits": 16
+    },
+    "positive": {
+      "edits": [],
+      "flags": 4,
+      "moves": "DRRDDR",
+      "visits": 2
+    },
+    "seed": 91,
+    "setting": "switch",
+    "truth": 17
+  },
+  {
+    "board": {
+      "checkpoint": 5,
+      "gate": 2,
+      "glass": 9,
+      "key": 3,
+      "switch": 11,
+      "walls": [
+        1,
+        6,
+        7
+      ]
+    },
+    "negative": {
+      "edits": [
+        6
+      ],
+      "flags": 0,
+      "moves": "DRRDRLRD",
+      "visits": 24
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DRLDDRRR",
+      "visits": 8
+    },
+    "seed": 94,
+    "setting": "switch",
+    "truth": 21
+  },
+  {
+    "board": {
+      "checkpoint": 10,
+      "gate": 4,
+      "glass": 7,
+      "key": 14,
+      "switch": 3,
+      "walls": [
+        2,
+        9,
+        12
+      ]
+    },
+    "negative": {
+      "edits": [
+        2
+      ],
+      "flags": 0,
+      "moves": "RRRLRLDDDR",
+      "visits": 26
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "RDRDDR",
+      "visits": 10
+    },
+    "seed": 99,
+    "setting": "switch",
+    "truth": 17
+  },
+  {
+    "board": {
+      "checkpoint": 10,
+      "gate": 4,
+      "glass": 7,
+      "key": 14,
+      "switch": 3,
+      "walls": [
+        2,
+        9,
+        12
+      ]
+    },
+    "negative": {
+      "edits": [
+        2
+      ],
+      "flags": 0,
+      "moves": "RRRLRLDDDR",
+      "visits": 26
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "RDRDDR",
+      "visits": 10
+    },
+    "seed": 99,
+    "setting": "switch",
+    "truth": 19
+  },
+  {
+    "board": {
+      "checkpoint": 14,
+      "gate": 1,
+      "glass": 3,
+      "key": 13,
+      "switch": 2,
+      "walls": [
+        10,
+        11,
+        12
+      ]
+    },
+    "negative": {
+      "edits": [
+        10
+      ],
+      "flags": 0,
+      "moves": "DRRUDUDDDR",
+      "visits": 24
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DDRDRR",
+      "visits": 10
+    },
+    "seed": 104,
+    "setting": "switch",
+    "truth": 18
+  },
+  {
+    "board": {
+      "checkpoint": 14,
+      "gate": 1,
+      "glass": 3,
+      "key": 13,
+      "switch": 2,
+      "walls": [
+        10,
+        11,
+        12
+      ]
+    },
+    "negative": {
+      "edits": [
+        10
+      ],
+      "flags": 0,
+      "moves": "DRRUDUDDDR",
+      "visits": 24
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DDRDRR",
+      "visits": 10
+    },
+    "seed": 104,
+    "setting": "switch",
+    "truth": 22
+  },
+  {
+    "board": {
+      "checkpoint": 8,
+      "gate": 6,
+      "glass": 14,
+      "key": 4,
+      "switch": 13,
+      "walls": [
+        5,
+        7,
+        9
+      ]
+    },
+    "negative": {
+      "edits": [
+        9
+      ],
+      "flags": 0,
+      "moves": "DDDRLRURRD",
+      "visits": 26
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DDUURRDDRD",
+      "visits": 14
+    },
+    "seed": 111,
+    "setting": "switch",
+    "truth": 21
+  },
+  {
+    "board": {
+      "checkpoint": 4,
+      "gate": 12,
+      "glass": 9,
+      "key": 6,
+      "switch": 3,
+      "walls": [
+        1,
+        7,
+        8
+      ]
+    },
+    "negative": {
+      "edits": [
+        7
+      ],
+      "flags": 0,
+      "moves": "DRRRUDUDDD",
+      "visits": 26
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DRRDDR",
+      "visits": 10
+    },
+    "seed": 123,
+    "setting": "switch",
+    "truth": 17
+  },
+  {
+    "board": {
+      "checkpoint": 4,
+      "gate": 12,
+      "glass": 9,
+      "key": 6,
+      "switch": 3,
+      "walls": [
+        1,
+        7,
+        8
+      ]
+    },
+    "negative": {
+      "edits": [
+        7
+      ],
+      "flags": 0,
+      "moves": "DRRRUDUDDD",
+      "visits": 26
+    },
+    "positive": {
+      "edits": [],
+      "flags": 0,
+      "moves": "DRRDDR",
+      "visits": 10
+    },
+    "seed": 123,
+    "setting": "switch",
+    "truth": 21
+  },
+  {
+    "board": {
+      "checkpoint": 3,
+      "gate": 14,
+      "glass": 6,
+      "key": 1,
+      "switch": 7,
+      "walls": [
+        5,
+        10,
+        13
+      ]
+    },
+    "negative": {
+      "edits": [
+        10
+      ],
+      "flags": 4,
+      "moves": "RLDDRRDR",
+      "visits": 6
+    },
+    "positive": {
+      "edits": [
+        10
+      ],
+      "flags": 4,
+      "moves": "DDRRRD",
+      "visits": 0
+    },
+    "seed": 124,
+    "setting": "gate",
+    "truth": 33
+  },
+  {
+    "board": {
+      "checkpoint": 3,
+      "gate": 14,
+      "glass": 6,
+      "key": 1,
+      "switch": 7,
+      "walls": [
+        5,
+        10,
+        13
+      ]
+    },
+    "negative": {
+      "edits": [
+        10
+      ],
+      "flags": 4,
+      "moves": "RLDDRRDR",
+      "visits": 6
+    },
+    "positive": {
+      "edits": [
+        10
+      ],
+      "flags": 4,
+      "moves": "DDRRRD",
+      "visits": 0
+    },
+    "seed": 124,
+    "setting": "gate",
+    "truth": 41
+  },
+  {
+    "board": {
+      "checkpoint": 11,
+      "gate": 3,
+      "glass": 8,
+      "key": 4,
+      "switch": 12,
+      "walls": [
+        2,
+        6,
+        14
+      ]
+    },
+    "negative": {
+      "edits": [
+        14
+      ],
+      "flags": 4,
+      "moves": "RDDDLRLRRR",
+      "visits": 16
+    },
+    "positive": {
+      "edits": [
+        14
+      ],
+      "flags": 4,
+      "moves": "DRDDRR",
+      "visits": 2
+    },
+    "seed": 126,
+    "setting": "switch",
+    "truth": 17
+  },
+  {
+    "board": {
+      "checkpoint": 11,
+      "gate": 3,
+      "glass": 8,
+      "key": 4,
+      "switch": 12,
+      "walls": [
+        2,
+        6,
+        14
+      ]
+    },
+    "negative": {
+      "edits": [
+        14
+      ],
+      "flags": 4,
+      "moves": "RDDDLRLRRR",
+      "visits": 16
+    },
+    "positive": {
+      "edits": [
+        14
+      ],
+      "flags": 4,
+      "moves": "DRDDRR",
+      "visits": 2
+    },
+    "seed": 126,
+    "setting": "switch",
+    "truth": 19
+  }
+]
