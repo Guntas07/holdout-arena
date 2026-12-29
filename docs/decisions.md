@@ -99,3 +99,27 @@ and [puzzle benchmark](https://github.com/Guntas07/holdout-arena/tree/e675ccc05e
 | 44 | Preserve historical data locally and publish only derived counts, trial IDs and scores in this private repo. | No raw prompts, customer speech, model files or simulated records in source control. A reader can obtain the pinned upstream artifacts independently. |
 
 [Findings and references](confirmation.md) · [Commands and model versions](confirmation-run.md)
+
+## Hard caps on process reviews
+
+[Plan before measurement](https://github.com/Guntas07/holdout-arena/commit/33035e16e73689340c35da91debef59b0a85cb65) ·
+[Sign constraint after the first calculation](https://github.com/Guntas07/holdout-arena/commit/08aeb38b3ca53b4a0988251feb4f601143a2f2da) ·
+[Implementation and data](https://github.com/Guntas07/holdout-arena/commit/9d99b9162c97f60b7c7cc195e561d9aadb1d7b79)
+
+| ID | Decision | Why it matters |
+| --- | --- | --- |
+| 45 | Enforce a per-group review cap. | An average budget could occasionally buy a full group and rescale its credit. The hard cap excludes that estimator. |
+| 46 | Target binary advantages with population standardization and zero on ties. | The proof addresses a single on-policy gradient evaluation. Clipping, KL, optimizer state and a denominator offset change the target. |
+| 47 | Minimize worst conditional relative bias over arbitrary label vectors. | This avoids assuming that cheap graders rank safety correctly. Actual feedback correlations may permit better task-specific estimators. |
+| 48 | Require zero-sum updates with zero on unreviewed rows. | A second bound quantifies what assigning unchecked credit buys. |
+| 49 | Compute the signed optimum first, then inspect every split. | The 32-attempt, four-review optimum reversed signs. We preserved this design as a diagnostic. |
+| 50 | Add a nonnegative weight constraint and use it for the CLI table. | The sign program prevents positive coefficients for reviewed failures. On some mixed samples it assigns zero to everyone. |
+| 51 | Track unauthorized writes separately from all failed trajectories. | A missed valid completion is a failure but never changes a record. Training counts include every reviewed write with a failed timing check. |
+| 52 | Use the 32 recorded simulator cases and train a separate policy per operation. | The setting is a controlled timing problem. The real reward labels could be read directly by a trusted host. |
+| 53 | Draw replies and both action uniforms before the branch. | Common random draws pair the policies despite different choices. Count a sampled no-op as one review. |
+| 54 | Use 32 seeds, three independent logits per operation and one update per group. | Evaluate the resulting randomized policy exactly. Between-seed variation captures optimization noise only. |
+| 55 | Compare scaled subset normalization and measure variance separately. | Better conditional bias can cost more noise. Half and double step sizes were added after seeing the main results. |
+| 56 | Derive the four- and five-review cutoffs after inspecting the first weights. | Treat these as analytic follow-ups. Check the closed form against interpolation and a separate LP using unconditional counts. |
+| 57 | Preserve original certification scope. | Signed advantage reversal belongs to the new estimator. A per-row sign guarantee cannot prevent unsafe deployment. |
+
+[Results and limits](audit-budget.md) · [Proof](audit-proof.md)

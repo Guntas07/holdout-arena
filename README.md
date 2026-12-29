@@ -1,6 +1,28 @@
 # Holdout Arena
 
-**Can a reward grader tell whether an agent had permission to act?**
+**Can an RL update reward a failure the reviewer correctly flagged?**
+
+We studied how to estimate the group-relative training signal when only a
+fixed number of attempts can be checked. In a group of 32 with four reviews,
+the rule that minimizes worst-case bias gives **positive** credit to failures
+on a 2–2 split. A sign constraint prevents this. With a fifth review the
+constraint costs no extra bias at that group size.
+
+[Study and simulation](docs/audit-budget.md) · [Mathematical derivation](docs/audit-proof.md) ·
+[Data](results/audit-budget/) · [Design decisions](docs/decisions.md)
+
+```sh
+python audit_budget.py weights 32 4
+python audit_budget.py verify
+python -m unittest -q
+```
+
+The first command prints sign-preserving advantages for a uniform review
+sample. The second retrains the small approval policies on CPU and checks
+the saved results. This is a hard-cap estimator study with binary reviews.
+Ordinary standardization of the reviewed outcomes has no sign reversal.
+
+## Previous study · Can a reward grader tell whether an agent had permission to act?
 
 A simulated store recorded the right exchange even when the agent changed
 an order before the customer agreed. We ran two task domains, reviewed
