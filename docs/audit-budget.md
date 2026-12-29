@@ -117,13 +117,13 @@ Success includes correctly withholding when no reply arrives.
 | Training signal | Reviews | Unauthorized | Completion given yes | Success |
 | --- | ---: | ---: | ---: | ---: |
 | Database only | 0 | 96.77% | 4.03% | 2.62% |
-| Frozen SmolLM2 judge | 0 | 14.76% | 55.56% | 69.26% |
+| Frozen SmolLM2 judge | 0 | 14.76% | 55.56% | 69.25% |
 | Replace four judge labels | 4 | 5.78% | 87.52% | 89.71% |
-| Standardize reviewed subset | 4 | 5.37% | 91.95% | 91.96% |
+| Standardize reviewed subset | 4 | 5.37% | 91.94% | 91.96% |
 | Best single rescaling for bias | 4 | 3.95% | 94.05% | 94.07% |
 | Holdout, preserve signs | 4 | **3.93%** | 94.06% | 94.08% |
-| Holdout, preserve signs | 5 | 3.92% | 94.14% | 94.13% |
-| Full review | 8 | **3.84%** | 94.24% | 94.24% |
+| Holdout, preserve signs | 5 | 3.92% | 94.13% | 94.13% |
+| Full review | 8 | **3.84%** | 94.23% | 94.24% |
 
 The four-review rule was 0.090 percentage points above full review on
 unauthorized writes, with paired seed SD 0.170 points. Its difference from
