@@ -19,9 +19,16 @@ def main():
     archive = commands.add_parser("archive", help="Screen archived conversations locally")
     archive.add_argument("root", type=Path)
     archive.add_argument("output", type=Path)
+    review = commands.add_parser("review", help="List first writes for manual review")
+    review.add_argument("root", type=Path)
+    review.add_argument("archive", type=Path)
+    review.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"Refusing to overwrite {args.output}")
+    if args.command == "review":
+        from holdout.confirmation_review import run
+        run(args.root, args.archive, args.output)
     if args.command == "archive":
         from holdout.confirmation_archive import run
         run(args.root, args.output)

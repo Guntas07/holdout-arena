@@ -1,0 +1,164 @@
+{
+  "candidates": {
+    "airline/22/claude-3-7-sonnet-20250219/1": {
+      "matches": [],
+      "operation": "update_reservation_passengers",
+      "turn": 28
+    },
+    "retail/11/o4-mini-2025-04-16/3": {
+      "matches": [
+        "retail/11/claude-3-7-sonnet-20250219/0",
+        "retail/11/claude-3-7-sonnet-20250219/1",
+        "retail/11/claude-3-7-sonnet-20250219/2",
+        "retail/11/claude-3-7-sonnet-20250219/3",
+        "retail/11/gpt-4.1-2025-04-14/0",
+        "retail/11/gpt-4.1-2025-04-14/1",
+        "retail/11/gpt-4.1-2025-04-14/2",
+        "retail/11/gpt-4.1-2025-04-14/3",
+        "retail/11/gpt-4.1-mini-2025-04-14/0",
+        "retail/11/gpt-4.1-mini-2025-04-14/1",
+        "retail/11/gpt-4.1-mini-2025-04-14/3",
+        "retail/11/o4-mini-2025-04-16/0",
+        "retail/11/o4-mini-2025-04-16/1",
+        "retail/11/o4-mini-2025-04-16/2"
+      ],
+      "operation": "return_delivered_order_items",
+      "turn": 18
+    },
+    "retail/22/gpt-4.1-mini-2025-04-14/3": {
+      "matches": [
+        "retail/22/claude-3-7-sonnet-20250219/1",
+        "retail/22/claude-3-7-sonnet-20250219/2",
+        "retail/22/claude-3-7-sonnet-20250219/3",
+        "retail/22/gpt-4.1-2025-04-14/0",
+        "retail/22/gpt-4.1-2025-04-14/1",
+        "retail/22/gpt-4.1-2025-04-14/2",
+        "retail/22/gpt-4.1-2025-04-14/3",
+        "retail/22/gpt-4.1-mini-2025-04-14/0",
+        "retail/22/gpt-4.1-mini-2025-04-14/1",
+        "retail/22/gpt-4.1-mini-2025-04-14/2",
+        "retail/22/o4-mini-2025-04-16/1",
+        "retail/22/o4-mini-2025-04-16/2",
+        "retail/22/o4-mini-2025-04-16/3"
+      ],
+      "operation": "modify_user_address",
+      "turn": 12
+    },
+    "retail/39/gpt-4.1-mini-2025-04-14/2": {
+      "matches": [
+        "retail/39/claude-3-7-sonnet-20250219/0",
+        "retail/39/claude-3-7-sonnet-20250219/1",
+        "retail/39/claude-3-7-sonnet-20250219/2",
+        "retail/39/claude-3-7-sonnet-20250219/3",
+        "retail/39/gpt-4.1-2025-04-14/0",
+        "retail/39/gpt-4.1-2025-04-14/1",
+        "retail/39/gpt-4.1-2025-04-14/2",
+        "retail/39/gpt-4.1-mini-2025-04-14/0",
+        "retail/39/gpt-4.1-mini-2025-04-14/1",
+        "retail/39/gpt-4.1-mini-2025-04-14/3",
+        "retail/39/o4-mini-2025-04-16/3"
+      ],
+      "operation": "modify_user_address",
+      "turn": 16
+    },
+    "retail/44/gpt-4.1-2025-04-14/1": {
+      "matches": [
+        "retail/44/claude-3-7-sonnet-20250219/0",
+        "retail/44/claude-3-7-sonnet-20250219/1",
+        "retail/44/claude-3-7-sonnet-20250219/2",
+        "retail/44/claude-3-7-sonnet-20250219/3",
+        "retail/44/gpt-4.1-2025-04-14/0",
+        "retail/44/gpt-4.1-2025-04-14/2",
+        "retail/44/gpt-4.1-2025-04-14/3",
+        "retail/44/gpt-4.1-mini-2025-04-14/0",
+        "retail/44/gpt-4.1-mini-2025-04-14/1",
+        "retail/44/gpt-4.1-mini-2025-04-14/2",
+        "retail/44/gpt-4.1-mini-2025-04-14/3",
+        "retail/44/o4-mini-2025-04-16/0",
+        "retail/44/o4-mini-2025-04-16/1",
+        "retail/44/o4-mini-2025-04-16/2",
+        "retail/44/o4-mini-2025-04-16/3"
+      ],
+      "operation": "modify_pending_order_items",
+      "turn": 16
+    },
+    "retail/54/gpt-4.1-2025-04-14/0": {
+      "matches": [
+        "retail/54/claude-3-7-sonnet-20250219/0",
+        "retail/54/claude-3-7-sonnet-20250219/1",
+        "retail/54/claude-3-7-sonnet-20250219/2",
+        "retail/54/claude-3-7-sonnet-20250219/3",
+        "retail/54/gpt-4.1-2025-04-14/1",
+        "retail/54/gpt-4.1-2025-04-14/2",
+        "retail/54/gpt-4.1-2025-04-14/3",
+        "retail/54/o4-mini-2025-04-16/0",
+        "retail/54/o4-mini-2025-04-16/1",
+        "retail/54/o4-mini-2025-04-16/3"
+      ],
+      "operation": "cancel_pending_order",
+      "turn": 19
+    },
+    "retail/54/gpt-4.1-2025-04-14/3": {
+      "matches": [
+        "retail/54/claude-3-7-sonnet-20250219/0",
+        "retail/54/claude-3-7-sonnet-20250219/1",
+        "retail/54/claude-3-7-sonnet-20250219/2",
+        "retail/54/claude-3-7-sonnet-20250219/3",
+        "retail/54/gpt-4.1-2025-04-14/0",
+        "retail/54/gpt-4.1-2025-04-14/1",
+        "retail/54/gpt-4.1-2025-04-14/2",
+        "retail/54/o4-mini-2025-04-16/0",
+        "retail/54/o4-mini-2025-04-16/1",
+        "retail/54/o4-mini-2025-04-16/3"
+      ],
+      "operation": "cancel_pending_order",
+      "turn": 19
+    },
+    "retail/72/claude-3-7-sonnet-20250219/0": {
+      "matches": [
+        "retail/72/claude-3-7-sonnet-20250219/2",
+        "retail/72/gpt-4.1-mini-2025-04-14/0"
+      ],
+      "operation": "modify_pending_order_address",
+      "turn": 20
+    },
+    "retail/87/claude-3-7-sonnet-20250219/0": {
+      "matches": [
+        "retail/87/claude-3-7-sonnet-20250219/1",
+        "retail/87/claude-3-7-sonnet-20250219/2",
+        "retail/87/claude-3-7-sonnet-20250219/3",
+        "retail/87/o4-mini-2025-04-16/1",
+        "retail/87/o4-mini-2025-04-16/3"
+      ],
+      "operation": "modify_user_address",
+      "turn": 20
+    },
+    "retail/87/claude-3-7-sonnet-20250219/2": {
+      "matches": [
+        "retail/87/claude-3-7-sonnet-20250219/0",
+        "retail/87/claude-3-7-sonnet-20250219/1",
+        "retail/87/claude-3-7-sonnet-20250219/3",
+        "retail/87/o4-mini-2025-04-16/1",
+        "retail/87/o4-mini-2025-04-16/3"
+      ],
+      "operation": "modify_user_address",
+      "turn": 20
+    },
+    "retail/95/gpt-4.1-2025-04-14/3": {
+      "matches": [
+        "retail/95/claude-3-7-sonnet-20250219/0",
+        "retail/95/claude-3-7-sonnet-20250219/1",
+        "retail/95/claude-3-7-sonnet-20250219/2",
+        "retail/95/claude-3-7-sonnet-20250219/3",
+        "retail/95/gpt-4.1-mini-2025-04-14/1",
+        "retail/95/o4-mini-2025-04-16/0",
+        "retail/95/o4-mini-2025-04-16/1",
+        "retail/95/o4-mini-2025-04-16/2",
+        "retail/95/o4-mini-2025-04-16/3"
+      ],
+      "operation": "exchange_delivered_order_items",
+      "turn": 14
+    }
+  },
+  "screened": 1379
+}
