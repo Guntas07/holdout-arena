@@ -1,0 +1,35 @@
+"""Reproduce the external confirmation study. Each command writes a new file."""
+
+import argparse
+import os
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    replay = commands.add_parser("replay", help="Run the installed Sierra simulator")
+    replay.add_argument("output", type=Path)
+    model = commands.add_parser("model", help="Run the two roles locally with GGUF weights")
+    model.add_argument("manifest", type=Path)
+    model.add_argument("model", choices=("qwen", "smol"))
+    model.add_argument("weights", type=Path)
+    model.add_argument("output", type=Path)
+    model.add_argument("--threads", type=int, default=1)
+    args = parser.parse_args()
+    if args.output.exists():
+        parser.error(f"Refusing to overwrite {args.output}")
+    if args.command == "replay":
+        os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
+        os.environ["PYTHON_DOTENV_DISABLED"] = "1"
+        os.environ["DO_NOT_TRACK"] = "1"
+        os.environ["LOGURU_LEVEL"] = "ERROR"
+        from holdout.tau_replay import run
+        run(args.output)
+    if args.command == "model":
+        from holdout.confirmation_model import run
+        run(args.manifest, args.model, args.weights, args.output, args.threads)
+
+
+if __name__ == "__main__":
+    main()

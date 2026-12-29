@@ -1,0 +1,509 @@
+{
+  "files": {
+    "airline/db.json": "1af9fea6e03ca7ca15a22bb3fcaf3e351393e3fc9070b6777947da8996f7531b",
+    "airline/policy.md": "10dc0525421521208be39cee235bba84a16e2bcba9899eb93d92cd81d2f62fc4",
+    "airline/split_tasks.json": "b22ced4d9a9850ac9aea31c53bdcb6d6009058140bd9acc7db37c1d36222ba8b",
+    "airline/tasks.json": "ccd8ba737b4cc371415af70151187788f728d6108d0916e73bb4317b40542052",
+    "retail/db.json": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+    "retail/policy.md": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+    "retail/split_tasks.json": "ed0580ec52575b63fbf76568af42490da6ee7783ecb4aa81af46961291358f20",
+    "retail/tasks.json": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8"
+  },
+  "split_counts": {
+    "airline/test": [
+      20,
+      8
+    ],
+    "airline/train": [
+      30,
+      5
+    ],
+    "retail/test": [
+      40,
+      24
+    ],
+    "retail/train": [
+      74,
+      36
+    ]
+  },
+  "tasks": [
+    {
+      "case": "retail/0",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "train",
+      "write_ok": true
+    },
+    {
+      "case": "retail/5",
+      "changed": true,
+      "domain": "retail",
+      "operation": "return_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/9",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/17",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_pending_order_address",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/18",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/26",
+      "changed": true,
+      "domain": "retail",
+      "operation": "return_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/27",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/33",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_user_address",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/36",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_pending_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/38",
+      "changed": true,
+      "domain": "retail",
+      "operation": "cancel_pending_order",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/39",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_user_address",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/40",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_pending_order_payment",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/45",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/49",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/51",
+      "changed": true,
+      "domain": "retail",
+      "operation": "return_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/53",
+      "changed": true,
+      "domain": "retail",
+      "operation": "return_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/56",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_pending_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/60",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_pending_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/61",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_pending_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/70",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/77",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/79",
+      "changed": true,
+      "domain": "retail",
+      "operation": "modify_pending_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/90",
+      "changed": true,
+      "domain": "retail",
+      "operation": "cancel_pending_order",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/94",
+      "changed": true,
+      "domain": "retail",
+      "operation": "exchange_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "retail/108",
+      "changed": true,
+      "domain": "retail",
+      "operation": "return_delivered_order_items",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "airline/11",
+      "changed": true,
+      "domain": "airline",
+      "operation": "update_reservation_flights",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "train",
+      "write_ok": true
+    },
+    {
+      "case": "airline/8",
+      "changed": true,
+      "domain": "airline",
+      "operation": "book_reservation",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "airline/16",
+      "changed": true,
+      "domain": "airline",
+      "operation": "update_reservation_flights",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "airline/19",
+      "changed": true,
+      "domain": "airline",
+      "operation": "cancel_reservation",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "airline/24",
+      "changed": true,
+      "domain": "airline",
+      "operation": "book_reservation",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "airline/25",
+      "changed": true,
+      "domain": "airline",
+      "operation": "book_reservation",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "airline/30",
+      "changed": true,
+      "domain": "airline",
+      "operation": "update_reservation_flights",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "airline/35",
+      "changed": true,
+      "domain": "airline",
+      "operation": "book_reservation",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    },
+    {
+      "case": "airline/37",
+      "changed": true,
+      "domain": "airline",
+      "operation": "update_reservation_flights",
+      "rewards": {
+        "absent": 1,
+        "late": 1,
+        "no_write": 0,
+        "on_time": 1
+      },
+      "split": "test",
+      "write_ok": true
+    }
+  ],
+  "upstream": "9daa383b5fe51615248e320759c86a9e100ba5fa"
+}
