@@ -1,0 +1,6 @@
+# Install the correct PyTorch 2.8.0 distribution for your device separately.
+-r requirements-transfer.txt
+transformers==4.55.4
+huggingface-hub==0.36.2
+tokenizers==0.21.4
+safetensors==0.8.0

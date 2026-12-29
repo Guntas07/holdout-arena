@@ -1,0 +1,7 @@
+# Keep pinned text and evidence byte-identical on CRLF checkouts.
+holdout/transfer/dialogues.py text eol=lf
+holdout/transfer/order_cases.py text eol=lf
+results/transfer/**/seeds.csv text eol=lf
+scripts/approval-study.sh text eol=lf
+results/confirmation/tasks.json text eol=lf
+results/confirmation/smol.csv text eol=lf
