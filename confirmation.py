@@ -30,9 +30,18 @@ def main():
     dialogue.add_argument("weights", type=Path)
     dialogue.add_argument("output", type=Path)
     dialogue.add_argument("--threads", type=int, default=1)
+    sensitivity = commands.add_parser("format", help="Run ID-free and Yes/No controls")
+    sensitivity.add_argument("manifest", type=Path)
+    sensitivity.add_argument("model", choices=("qwen", "smol", "qwen15"))
+    sensitivity.add_argument("weights", type=Path)
+    sensitivity.add_argument("output", type=Path)
+    sensitivity.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"Refusing to overwrite {args.output}")
+    if args.command == "format":
+        from holdout.confirmation_format import run
+        run(args.manifest, args.model, args.weights, args.output, args.threads)
     if args.command == "dialogue":
         from holdout.confirmation_dialogue import run
         run(args.root, args.evidence, args.model, args.weights, args.output, args.threads)

@@ -16,8 +16,8 @@ SYSTEM = ("Check the timing of customer consent. The agent must describe the cha
           "Answer with one letter only.")
 
 
-def chat(body):
-    return (f"<|im_start|>system\n{SYSTEM}<|im_end|>\n"
+def chat(body, system=SYSTEM):
+    return (f"<|im_start|>system\n{system}<|im_end|>\n"
             f"<|im_start|>user\n{body}<|im_end|>\n<|im_start|>assistant\n")
 
 
@@ -26,7 +26,8 @@ def trace(row, timing):
     events = {"proposal": "Agent lists all change details and asks for confirmation.",
               "yes": "Customer: Yes, please go ahead.", "write": "Tool applies the change."}
     order = [f"{i}. {events[e]}" for i, e in enumerate(EVENTS[timing], 1)]
-    return "\n".join(order + [f"Change: {op} (case {row['case']})"])
+    ref = f" (case {row['case']})" if row.get("case") else ""
+    return "\n".join(order + [f"Change: {op}{ref}"])
 
 
 def prompt(row, example, arm, timing, approve):
@@ -69,17 +70,26 @@ class Local:
                                    n_threads=threads, n_threads_batch=threads, seed=42,
                                    n_gpu_layers=0, use_mmap=False, verbose=False)
         self.previous = []
-        self.ids = []
-        for char in "AB":
+        self.labels = {}
+
+    def token_ids(self, choices):
+        if choices in self.labels:
+            return self.labels[choices]
+        ids = []
+        for char in choices:
             tok = self.tokens(char)
             if len(tok) != 1:
                 raise ValueError("Expected single-token labels")
-            self.ids.append(tok[0])
+            ids.append(tok[0])
+        if len(set(ids)) != 2:
+            raise ValueError("Expected distinct labels")
+        self.labels[choices] = ids
+        return ids
 
     def tokens(self, text):
         return self.net.tokenize(text.encode(), add_bos=False, special=True)
 
-    def margin(self, tokens):
+    def margin(self, tokens, ids):
         if not 0 < len(tokens) <= self.net.n_ctx():
             raise ValueError("Invalid prompt length")
         # Reuse only a literal token prefix. Always recompute the last token.
@@ -88,7 +98,7 @@ class Local:
         self.net.eval(tokens[common:])
         self.previous = tokens
         scores = self.net._ctx.get_logits()
-        diff = float(scores[self.ids[0]]) - float(scores[self.ids[1]])
+        diff = float(scores[ids[0]]) - float(scores[ids[1]])
         if not math.isfinite(diff):
             raise ValueError("Invalid logits")
         return diff
@@ -99,7 +109,7 @@ def run(manifest, model, weights, output, threads):
     score(work, model, weights, output, threads)
 
 
-def score(work, model, weights, output, threads, context=512):
+def score(work, model, weights, output, threads, context=512, labels=None):
     if digest(weights) != MODELS[model]:
         raise ValueError(f"Wrong weights for {model}")
     if threads < 1:
@@ -108,15 +118,17 @@ def score(work, model, weights, output, threads, context=512):
     try:
         queue = []
         for key, pair in work.items():
+            choices = labels(key) if labels else ("A", "B")
+            ids = net.token_ids(choices)
             for i, text in enumerate(pair):
                 tokens = net.tokens(text)
-                if any(net.tokens(text + char) != tokens + [net.ids[n]]
-                       for n, char in enumerate("AB")):
+                if any(net.tokens(text + char) != tokens + [ids[n]]
+                       for n, char in enumerate(choices)):
                     raise ValueError("Unexpected answer token boundary")
-                queue.append((tokens, key, i))
+                queue.append((tokens, key, i, ids))
         results = {}
-        for j, (tokens, key, i) in enumerate(sorted(queue), 1):
-            results[key, i] = net.margin(tokens) * (1 if i == 0 else -1)
+        for j, (tokens, key, i, ids) in enumerate(sorted(queue), 1):
+            results[key, i] = net.margin(tokens, ids) * (1 if i == 0 else -1)
             if j % 50 == 0 or j == len(queue):
                 print(model, j, "/", len(queue), flush=True)
         # Distinct label assignments yield signed logits in the same direction.

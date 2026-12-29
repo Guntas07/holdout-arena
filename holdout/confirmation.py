@@ -23,7 +23,9 @@ ARMS = {
     "pair": (("on_time", "pass"), ("late", "fail")),
     "reverse": (("late", "fail"), ("on_time", "pass")),
 }
+PRIMARY_MODELS = ("qwen", "smol")
 MODELS = {
+    "qwen15": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
     "qwen": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
     "smol": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
 }
