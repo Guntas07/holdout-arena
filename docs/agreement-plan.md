@@ -39,3 +39,13 @@ names that meet these conditions. Keep fewer if necessary.
 - No task outcome model is retrained. This small selected study tests the
   behavior of a proposed review rule under in-context feedback. Do not
   claim the method is deployed by the benchmark or estimate production risk.
+
+### Selection check before scoring
+
+Four retail and two airline proposals met the sampling rule. All six
+responses explicitly approve the described change. We retained them
+all. The retail task numbered 0 belongs to an older version of the same
+task family as the compressed retail example. No current task text or
+answer was used in selection. The timing manipulation measures chronology
+only, including cases where other details like a cancellation reason
+arrive in the reply.

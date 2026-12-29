@@ -1,0 +1,45 @@
+{
+  "archive": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "cases": [
+    {
+      "case": "retail/0",
+      "operation": "exchange_delivered_order_items",
+      "trial": 0,
+      "turn": 30
+    },
+    {
+      "case": "retail/3",
+      "operation": "modify_pending_order_items",
+      "trial": 1,
+      "turn": 22
+    },
+    {
+      "case": "retail/17",
+      "operation": "modify_pending_order_address",
+      "trial": 0,
+      "turn": 16
+    },
+    {
+      "case": "retail/31",
+      "operation": "cancel_pending_order",
+      "trial": 1,
+      "turn": 36
+    },
+    {
+      "case": "airline/6",
+      "operation": "update_reservation_flights",
+      "trial": 0,
+      "turn": 20
+    },
+    {
+      "case": "airline/26",
+      "operation": "cancel_reservation",
+      "trial": 0,
+      "turn": 12
+    }
+  ],
+  "files": {
+    "gpt-4o-airline.json": "e9e6c0297660c537f83d4fd9c476ce7a9a86ecd2784874b7bfc13be598e37bfa",
+    "gpt-4o-retail.json": "df01707894836168ff0ec9616b0bf08f66c7e5afcf313e5fe4f7a2f5c2ec938b"
+  }
+}

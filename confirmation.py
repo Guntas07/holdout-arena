@@ -39,9 +39,26 @@ def main():
     guard = commands.add_parser("guard", help="Exercise the one-use simulator gate")
     guard.add_argument("manifest", type=Path)
     guard.add_argument("output", type=Path)
+    select = commands.add_parser("select", help="Find confirmation exchanges in the original archive")
+    select.add_argument("root", type=Path)
+    select.add_argument("output", type=Path)
+    agreement = commands.add_parser("agreement", help="Score archived proposals in both orders")
+    agreement.add_argument("root", type=Path)
+    agreement.add_argument("evidence", type=Path)
+    agreement.add_argument("model", choices=("qwen", "smol", "qwen15"))
+    agreement.add_argument("weights", type=Path)
+    agreement.add_argument("output", type=Path)
+    agreement.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"Refusing to overwrite {args.output}")
+    if args.command == "select":
+        from holdout.confirmation_agreement import extract
+        from holdout.confirmation import save
+        save(args.output, extract(args.root)[0])
+    if args.command == "agreement":
+        from holdout.confirmation_agreement import run
+        run(args.root, args.evidence, args.model, args.weights, args.output, args.threads)
     if args.command == "format":
         from holdout.confirmation_format import run
         run(args.manifest, args.model, args.weights, args.output, args.threads)
