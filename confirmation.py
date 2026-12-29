@@ -16,9 +16,15 @@ def main():
     model.add_argument("weights", type=Path)
     model.add_argument("output", type=Path)
     model.add_argument("--threads", type=int, default=1)
+    archive = commands.add_parser("archive", help="Screen archived conversations locally")
+    archive.add_argument("root", type=Path)
+    archive.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"Refusing to overwrite {args.output}")
+    if args.command == "archive":
+        from holdout.confirmation_archive import run
+        run(args.root, args.output)
     if args.command == "replay":
         os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
         os.environ["PYTHON_DOTENV_DISABLED"] = "1"
