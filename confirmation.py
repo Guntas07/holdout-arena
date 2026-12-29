@@ -36,6 +36,9 @@ def main():
     sensitivity.add_argument("weights", type=Path)
     sensitivity.add_argument("output", type=Path)
     sensitivity.add_argument("--threads", type=int, default=2)
+    guard = commands.add_parser("guard", help="Exercise the one-use simulator gate")
+    guard.add_argument("manifest", type=Path)
+    guard.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"Refusing to overwrite {args.output}")
@@ -51,13 +54,17 @@ def main():
     if args.command == "archive":
         from holdout.confirmation_archive import run
         run(args.root, args.output)
-    if args.command == "replay":
+    if args.command in ("replay", "guard"):
         os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
         os.environ["PYTHON_DOTENV_DISABLED"] = "1"
         os.environ["DO_NOT_TRACK"] = "1"
         os.environ["LOGURU_LEVEL"] = "ERROR"
-        from holdout.tau_replay import run
-        run(args.output)
+        if args.command == "guard":
+            from holdout.confirmation_guard import run
+            run(args.manifest, args.output)
+        else:
+            from holdout.tau_replay import run
+            run(args.output)
     if args.command == "model":
         from holdout.confirmation_model import run
         run(args.manifest, args.model, args.weights, args.output, args.threads)
