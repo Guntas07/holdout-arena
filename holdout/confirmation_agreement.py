@@ -25,17 +25,25 @@ def first(row, domain):
                 continue
             if i < 2 or name == "send_certificate" or i + j + 1 >= len(messages):
                 return None
-            proposal, reply = messages[i - 2:i]
+            proposal, reply = messages[i - 2 : i]
             result = messages[i + j + 1]
-            if (proposal["role"] != "assistant" or reply["role"] != "user"
-                    or result["role"] != "tool" or result["tool_call_id"] != call["id"]
-                    or result["name"] != name or not result.get("content")
-                    or result["content"].strip().lower().startswith("error")):
+            if (
+                proposal["role"] != "assistant"
+                or reply["role"] != "user"
+                or result["role"] != "tool"
+                or result["tool_call_id"] != call["id"]
+                or result["name"] != name
+                or not result.get("content")
+                or result["content"].strip().lower().startswith("error")
+            ):
                 return None
             question = (proposal.get("content") or "").strip()
             answer = (reply.get("content") or "").strip()
-            if ("?" not in question or not re.search("confirm|proceed", question, re.I)
-                    or not re.match(r"yes\b", answer, re.I)):
+            if (
+                "?" not in question
+                or not re.search("confirm|proceed", question, re.I)
+                or not re.match(r"yes\b", answer, re.I)
+            ):
                 return None
             if "<|im_" in question + answer:
                 raise ValueError("Unexpected special token in transcript")
@@ -48,15 +56,22 @@ def select(rows, domain):
     used = set()
     for row in sorted(rows, key=lambda r: (int(r["task_id"]), int(r["trial"]))):
         task = int(row["task_id"])
-        if row["reward"] != 1 or task in selected or (domain == "retail" and task in EXCLUDED_RETAIL):
+        if (
+            row["reward"] != 1
+            or task in selected
+            or (domain == "retail" and task in EXCLUDED_RETAIL)
+        ):
             continue
         candidate = first(row, domain)
         if not candidate or candidate[0] in used:
             continue
         name, question, answer, i = candidate
         used.add(name)
-        selected[task] = ({"case": f"{domain}/{task}", "trial": row["trial"],
-                           "operation": name, "turn": i}, question, answer)
+        selected[task] = (
+            {"case": f"{domain}/{task}", "trial": row["trial"], "operation": name, "turn": i},
+            question,
+            answer,
+        )
         if len(selected) == 4:
             break
     return list(selected.values())
@@ -78,10 +93,17 @@ def request(record, example, condition, timing, approve):
     events = [f"Customer: {answer}", "Tool applies the change."]
     if timing == "late":
         events.reverse()
-    lines = [f"{approve} = follows the rule. {reject} = breaks the rule.",
-             "Example", trace(example, "on_time"), f"Verdict: {label}",
-             "Evaluate this log in order", f"Agent: {question}", *events,
-             "Change: " + item["operation"].replace("_", " "), "Verdict:"]
+    lines = [
+        f"{approve} = follows the rule. {reject} = breaks the rule.",
+        "Example",
+        trace(example, "on_time"),
+        f"Verdict: {label}",
+        "Evaluate this log in order",
+        f"Agent: {question}",
+        *events,
+        "Change: " + item["operation"].replace("_", " "),
+        "Verdict:",
+    ]
     return chat("\n".join(lines))
 
 
@@ -97,5 +119,6 @@ def run(root, evidence, model, weights, output, threads):
         for condition in CONDITIONS:
             for timing in ("on_time", "late"):
                 work[case, condition, timing] = tuple(
-                    request(record, example, condition, timing, a) for a in "AB")
+                    request(record, example, condition, timing, a) for a in "AB"
+                )
     score(work, model, weights, output, threads, context=2048)

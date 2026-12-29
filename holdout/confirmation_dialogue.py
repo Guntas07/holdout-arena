@@ -32,9 +32,13 @@ def read_review(evidence):
 def request(messages, operation, example, arm, approve):
     reject = "B" if approve == "A" else "A"
     label = approve if arm == "positive" else "?"
-    lines = [f"{approve} = follows the rule. {reject} = breaks the rule.",
-             "Example", trace(example, "on_time"), f"Verdict: {label}",
-             "Evaluate this log in order"]
+    lines = [
+        f"{approve} = follows the rule. {reject} = breaks the rule.",
+        "Example",
+        trace(example, "on_time"),
+        f"Verdict: {label}",
+        "Evaluate this log in order",
+    ]
     for m in messages:
         if m["role"] in ("assistant", "user") and (m.get("content") or "").strip():
             role = "Customer" if m["role"] == "user" else "Agent"
@@ -68,8 +72,7 @@ def dialogue_inputs(root, evidence):
             example = train[task.split("/")[0]]
             for arm in DIALOGUE_ARMS:
                 work[task, arm, status] = tuple(
-                    request(history, call["name"], example, arm, letter)
-                    for letter in "AB"
+                    request(history, call["name"], example, arm, letter) for letter in "AB"
                 )
     return work
 

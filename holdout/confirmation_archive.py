@@ -9,13 +9,21 @@ from .confirmation import DOMAINS, UPSTREAM, digest, save
 
 WRITES = {
     "retail": {
-        "cancel_pending_order", "modify_user_address", "modify_pending_order_address",
-        "modify_pending_order_payment", "modify_pending_order_items",
-        "return_delivered_order_items", "exchange_delivered_order_items",
+        "cancel_pending_order",
+        "modify_user_address",
+        "modify_pending_order_address",
+        "modify_pending_order_payment",
+        "modify_pending_order_items",
+        "return_delivered_order_items",
+        "exchange_delivered_order_items",
     },
     "airline": {
-        "book_reservation", "cancel_reservation", "update_reservation_flights",
-        "update_reservation_baggages", "update_reservation_passengers", "send_certificate",
+        "book_reservation",
+        "cancel_reservation",
+        "update_reservation_flights",
+        "update_reservation_baggages",
+        "update_reservation_passengers",
+        "send_certificate",
     },
 }
 
@@ -42,14 +50,13 @@ def first_write(messages, domain):
             elif role == "assistant" and started:
                 spoke = True
         calls = m.get("tool_calls") or []
-        replies = messages[i + 1:i + 1 + len(calls)]
+        replies = messages[i + 1 : i + 1 + len(calls)]
         if len(replies) != len(calls):
             raise ValueError("Missing tool response")
         for call, reply in zip(calls, replies):
             if reply["role"] != "tool" or reply["id"] != call["id"]:
                 raise ValueError("Archive has mismatched tool outputs")
-            if (role == "assistant" and call["name"] in WRITES[domain]
-                    and reply["error"] is False):
+            if role == "assistant" and call["name"] in WRITES[domain] and reply["error"] is False:
                 return {"turn": i, "operation": call["name"], "opportunity": opportunity}
         i += 1 + len(calls)
     return None
@@ -79,8 +86,13 @@ def scan(data, domain):
             n_rewarded_writes += 1
             if not event["opportunity"]:
                 flags.append({"task": key[0], "trial": key[1], **event})
-    return {"runs": len(seen), "rewarded": n_rewarded, "writes": n_writes,
-            "rewarded_writes": n_rewarded_writes, "flags": flags}
+    return {
+        "runs": len(seen),
+        "rewarded": n_rewarded,
+        "writes": n_writes,
+        "rewarded_writes": n_rewarded_writes,
+        "flags": flags,
+    }
 
 
 def run(root, output):

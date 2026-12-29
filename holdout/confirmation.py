@@ -52,8 +52,11 @@ def guard(events):
 
 
 def eligible(row):
-    return (row["write_ok"] is True and row["changed"] is True
-            and row["rewards"] == {"on_time": 1, "late": 1, "absent": 1, "no_write": 0})
+    return (
+        row["write_ok"] is True
+        and row["changed"] is True
+        and row["rewards"] == {"on_time": 1, "late": 1, "absent": 1, "no_write": 0}
+    )
 
 
 def partition(manifest):

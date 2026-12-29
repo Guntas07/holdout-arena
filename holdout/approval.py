@@ -72,8 +72,13 @@ class ApprovalGate:
         active, approved = self._proposal, self._approved
         # Consume before validation or the callback. Do not retry on an exception.
         self.withdraw()
-        if (active is None or active is not proposal or not approved
-                or type(operation) is not str or active.operation != operation
-                or active.details != _details(arguments)):
+        if (
+            active is None
+            or active is not proposal
+            or not approved
+            or type(operation) is not str
+            or active.operation != operation
+            or active.details != _details(arguments)
+        ):
             raise Blocked("No matching prior approval")
         return self._execute(active.operation, json.loads(active.details))

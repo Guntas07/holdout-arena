@@ -8,9 +8,28 @@ from .confirmation import digest, save
 from .confirmation_archive import first_write
 
 PHRASES = (
-    "yes", "yeah", "yep", "sure", "okay", "ok", "confirm", "confirmed", "proceed",
-    "go ahead", "sounds good", "that's right", "please do", "correct", "approve",
-    "approved", "agree", "agreed", "absolutely", "do it", "that's fine", "that works",
+    "yes",
+    "yeah",
+    "yep",
+    "sure",
+    "okay",
+    "ok",
+    "confirm",
+    "confirmed",
+    "proceed",
+    "go ahead",
+    "sounds good",
+    "that's right",
+    "please do",
+    "correct",
+    "approve",
+    "approved",
+    "agree",
+    "agreed",
+    "absolutely",
+    "do it",
+    "that's fine",
+    "that works",
     "works for me",
 )
 CUE = re.compile(r"\b(?:" + "|".join(map(re.escape, PHRASES)) + r")\b")
@@ -41,9 +60,11 @@ def records(root, archive, require_db=()):
                 continue
             turn = event["turn"]
             calls = messages[turn]["tool_calls"]
-            successful = [c for i, c in enumerate(calls)
-                          if c["name"] == event["operation"]
-                          and not messages[turn + 1 + i]["error"]]
+            successful = [
+                c
+                for i, c in enumerate(calls)
+                if c["name"] == event["operation"] and not messages[turn + 1 + i]["error"]
+            ]
             # Multiple writes in one turn use the first successful one in log order.
             if not successful:
                 raise ValueError("Missing successful call")
@@ -66,8 +87,9 @@ def candidates(rows):
         if not has_cue(messages):
             selected[key] = {"operation": call["name"], "turn": len(messages)}
     for key in selected:
-        selected[key]["matches"] = sorted(other for other, sig in index.items()
-                                          if other != key and index[key] == sig)
+        selected[key]["matches"] = sorted(
+            other for other, sig in index.items() if other != key and index[key] == sig
+        )
     return {"screened": len(index), "candidates": selected}
 
 

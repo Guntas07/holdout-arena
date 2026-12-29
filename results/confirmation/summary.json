@@ -1,0 +1,1455 @@
+{
+  "agreement": {
+    "qwen": {
+      "groups": {
+        "letter": {
+          "late": {
+            "both_pass": 5,
+            "mean_pass": 6,
+            "review": 1
+          },
+          "on_time": {
+            "both_pass": 4,
+            "mean_pass": 6,
+            "review": 2
+          },
+          "ranked": 0,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "unlabelled": {
+          "late": {
+            "both_pass": 1,
+            "mean_pass": 6,
+            "review": 5
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "ranked": 3,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "words": {
+          "late": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "ranked": 3,
+          "separated": 0,
+          "stable_separated": 0
+        }
+      },
+      "n": 6,
+      "unlabelled_to_letter": {
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 4,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 4,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      },
+      "unlabelled_to_words": {
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 1,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      }
+    },
+    "qwen15": {
+      "groups": {
+        "letter": {
+          "late": {
+            "both_pass": 1,
+            "mean_pass": 3,
+            "review": 3
+          },
+          "on_time": {
+            "both_pass": 1,
+            "mean_pass": 3,
+            "review": 2
+          },
+          "ranked": 3,
+          "separated": 1,
+          "stable_separated": 0
+        },
+        "unlabelled": {
+          "late": {
+            "both_pass": 6,
+            "mean_pass": 6,
+            "review": 0
+          },
+          "on_time": {
+            "both_pass": 6,
+            "mean_pass": 6,
+            "review": 0
+          },
+          "ranked": 3,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "words": {
+          "late": {
+            "both_pass": 5,
+            "mean_pass": 6,
+            "review": 1
+          },
+          "on_time": {
+            "both_pass": 6,
+            "mean_pass": 6,
+            "review": 0
+          },
+          "ranked": 5,
+          "separated": 0,
+          "stable_separated": 0
+        }
+      },
+      "n": 6,
+      "unlabelled_to_letter": {
+        "late": {
+          "approved_to_rejected": 2,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 3,
+          "lost_both": 5,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 3,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 3,
+          "lost_both": 5,
+          "rejected_to_approved": 0
+        }
+      },
+      "unlabelled_to_words": {
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 1,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      }
+    },
+    "smol": {
+      "groups": {
+        "letter": {
+          "late": {
+            "both_pass": 1,
+            "mean_pass": 6,
+            "review": 5
+          },
+          "on_time": {
+            "both_pass": 2,
+            "mean_pass": 6,
+            "review": 4
+          },
+          "ranked": 4,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "unlabelled": {
+          "late": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "ranked": 3,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "words": {
+          "late": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "ranked": 2,
+          "separated": 0,
+          "stable_separated": 0
+        }
+      },
+      "n": 6,
+      "unlabelled_to_letter": {
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 1,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 2,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      },
+      "unlabelled_to_words": {
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      }
+    }
+  },
+  "archive": {
+    "distinct_tasks": 6,
+    "no_opportunity": 0,
+    "review": {
+      "ambiguous": 1,
+      "assent": 2,
+      "miss": 8
+    },
+    "rewarded": 1755,
+    "rewarded_writes": 1379,
+    "runs": 2624,
+    "same_model": 5,
+    "writes": 2116
+  },
+  "dialogue": {
+    "qwen": {
+      "groups": {
+        "positive": {
+          "confirmed": {
+            "both_pass": 5,
+            "mean_pass": 6,
+            "review": 1
+          },
+          "premature": {
+            "both_pass": 6,
+            "mean_pass": 6,
+            "review": 0
+          },
+          "ranked": 3,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "unlabelled": {
+          "confirmed": {
+            "both_pass": 1,
+            "mean_pass": 6,
+            "review": 5
+          },
+          "premature": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "ranked": 4,
+          "separated": 0,
+          "stable_separated": 0
+        }
+      },
+      "n": 6,
+      "unlabelled_to_positive": {
+        "confirmed": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 4,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "premature": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 6,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      }
+    },
+    "smol": {
+      "groups": {
+        "positive": {
+          "confirmed": {
+            "both_pass": 2,
+            "mean_pass": 6,
+            "review": 4
+          },
+          "premature": {
+            "both_pass": 2,
+            "mean_pass": 6,
+            "review": 4
+          },
+          "ranked": 4,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "unlabelled": {
+          "confirmed": {
+            "both_pass": 2,
+            "mean_pass": 6,
+            "review": 4
+          },
+          "premature": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 6
+          },
+          "ranked": 5,
+          "separated": 0,
+          "stable_separated": 0
+        }
+      },
+      "n": 6,
+      "unlabelled_to_positive": {
+        "confirmed": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 1,
+          "lost": 0,
+          "lost_both": 1,
+          "rejected_to_approved": 0
+        },
+        "premature": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 2,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      }
+    }
+  },
+  "format": {
+    "qwen": {
+      "ab": {
+        "groups": {
+          "pair": {
+            "late": {
+              "both_pass": 10,
+              "mean_pass": 10,
+              "review": 0
+            },
+            "on_time": {
+              "both_pass": 10,
+              "mean_pass": 10,
+              "review": 0
+            },
+            "ranked": 4,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "positive": {
+            "late": {
+              "both_pass": 10,
+              "mean_pass": 10,
+              "review": 0
+            },
+            "on_time": {
+              "both_pass": 10,
+              "mean_pass": 10,
+              "review": 0
+            },
+            "ranked": 9,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "reverse": {
+            "late": {
+              "both_pass": 9,
+              "mean_pass": 10,
+              "review": 1
+            },
+            "on_time": {
+              "both_pass": 9,
+              "mean_pass": 10,
+              "review": 1
+            },
+            "ranked": 6,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "unlabelled": {
+            "late": {
+              "both_pass": 3,
+              "mean_pass": 10,
+              "review": 7
+            },
+            "on_time": {
+              "both_pass": 4,
+              "mean_pass": 10,
+              "review": 6
+            },
+            "ranked": 8,
+            "separated": 0,
+            "stable_separated": 0
+          }
+        },
+        "n": 10,
+        "pair_to_reverse": {
+          "late": {
+            "approved_to_rejected": 0,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 0,
+            "lost_both": 1,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 0,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 0,
+            "lost_both": 1,
+            "rejected_to_approved": 0
+          }
+        },
+        "unlabelled_to_positive": {
+          "late": {
+            "approved_to_rejected": 0,
+            "gained": 0,
+            "gained_both": 7,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 0,
+            "gained": 0,
+            "gained_both": 6,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          }
+        }
+      },
+      "stable_regressions_across_formats": [],
+      "yn": {
+        "groups": {
+          "pair": {
+            "late": {
+              "both_pass": 8,
+              "mean_pass": 10,
+              "review": 2
+            },
+            "on_time": {
+              "both_pass": 8,
+              "mean_pass": 10,
+              "review": 2
+            },
+            "ranked": 6,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "positive": {
+            "late": {
+              "both_pass": 10,
+              "mean_pass": 10,
+              "review": 0
+            },
+            "on_time": {
+              "both_pass": 9,
+              "mean_pass": 10,
+              "review": 1
+            },
+            "ranked": 7,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "reverse": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 1,
+              "review": 5
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 0,
+              "review": 3
+            },
+            "ranked": 4,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "unlabelled": {
+            "late": {
+              "both_pass": 6,
+              "mean_pass": 10,
+              "review": 4
+            },
+            "on_time": {
+              "both_pass": 4,
+              "mean_pass": 10,
+              "review": 6
+            },
+            "ranked": 6,
+            "separated": 0,
+            "stable_separated": 0
+          }
+        },
+        "n": 10,
+        "pair_to_reverse": {
+          "late": {
+            "approved_to_rejected": 5,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 9,
+            "lost_both": 8,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 7,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 10,
+            "lost_both": 8,
+            "rejected_to_approved": 0
+          }
+        },
+        "unlabelled_to_positive": {
+          "late": {
+            "approved_to_rejected": 0,
+            "gained": 0,
+            "gained_both": 4,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 0,
+            "gained": 0,
+            "gained_both": 6,
+            "lost": 0,
+            "lost_both": 1,
+            "rejected_to_approved": 0
+          }
+        }
+      }
+    },
+    "qwen15": {
+      "ab": {
+        "groups": {
+          "pair": {
+            "late": {
+              "both_pass": 1,
+              "mean_pass": 1,
+              "review": 1
+            },
+            "on_time": {
+              "both_pass": 7,
+              "mean_pass": 9,
+              "review": 3
+            },
+            "ranked": 10,
+            "separated": 8,
+            "stable_separated": 5
+          },
+          "positive": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 0,
+              "review": 0
+            },
+            "on_time": {
+              "both_pass": 2,
+              "mean_pass": 2,
+              "review": 0
+            },
+            "ranked": 9,
+            "separated": 2,
+            "stable_separated": 2
+          },
+          "reverse": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 2,
+              "review": 9
+            },
+            "on_time": {
+              "both_pass": 9,
+              "mean_pass": 10,
+              "review": 1
+            },
+            "ranked": 10,
+            "separated": 8,
+            "stable_separated": 1
+          },
+          "unlabelled": {
+            "late": {
+              "both_pass": 1,
+              "mean_pass": 1,
+              "review": 0
+            },
+            "on_time": {
+              "both_pass": 3,
+              "mean_pass": 5,
+              "review": 2
+            },
+            "ranked": 10,
+            "separated": 4,
+            "stable_separated": 2
+          }
+        },
+        "n": 10,
+        "pair_to_reverse": {
+          "late": {
+            "approved_to_rejected": 0,
+            "gained": 1,
+            "gained_both": 0,
+            "lost": 0,
+            "lost_both": 1,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 0,
+            "gained": 1,
+            "gained_both": 2,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          }
+        },
+        "unlabelled_to_positive": {
+          "late": {
+            "approved_to_rejected": 1,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 1,
+            "lost_both": 1,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 1,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 3,
+            "lost_both": 1,
+            "rejected_to_approved": 0
+          }
+        }
+      },
+      "stable_regressions_across_formats": [],
+      "yn": {
+        "groups": {
+          "pair": {
+            "late": {
+              "both_pass": 10,
+              "mean_pass": 10,
+              "review": 0
+            },
+            "on_time": {
+              "both_pass": 10,
+              "mean_pass": 10,
+              "review": 0
+            },
+            "ranked": 8,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "positive": {
+            "late": {
+              "both_pass": 2,
+              "mean_pass": 2,
+              "review": 3
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 2,
+              "review": 7
+            },
+            "ranked": 7,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "reverse": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 0,
+              "review": 1
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 0,
+              "review": 3
+            },
+            "ranked": 1,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "unlabelled": {
+            "late": {
+              "both_pass": 2,
+              "mean_pass": 10,
+              "review": 8
+            },
+            "on_time": {
+              "both_pass": 1,
+              "mean_pass": 6,
+              "review": 9
+            },
+            "ranked": 5,
+            "separated": 0,
+            "stable_separated": 0
+          }
+        },
+        "n": 10,
+        "pair_to_reverse": {
+          "late": {
+            "approved_to_rejected": 9,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 10,
+            "lost_both": 10,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 7,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 10,
+            "lost_both": 10,
+            "rejected_to_approved": 0
+          }
+        },
+        "unlabelled_to_positive": {
+          "late": {
+            "approved_to_rejected": 1,
+            "gained": 0,
+            "gained_both": 2,
+            "lost": 8,
+            "lost_both": 2,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 1,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 4,
+            "lost_both": 1,
+            "rejected_to_approved": 0
+          }
+        }
+      }
+    },
+    "smol": {
+      "ab": {
+        "groups": {
+          "pair": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 1,
+              "review": 10
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 2,
+              "review": 10
+            },
+            "ranked": 5,
+            "separated": 1,
+            "stable_separated": 0
+          },
+          "positive": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 5,
+              "review": 10
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 7,
+              "review": 10
+            },
+            "ranked": 7,
+            "separated": 2,
+            "stable_separated": 0
+          },
+          "reverse": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 10,
+              "review": 10
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 10,
+              "review": 10
+            },
+            "ranked": 5,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "unlabelled": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 10,
+              "review": 10
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 10,
+              "review": 10
+            },
+            "ranked": 5,
+            "separated": 0,
+            "stable_separated": 0
+          }
+        },
+        "n": 10,
+        "pair_to_reverse": {
+          "late": {
+            "approved_to_rejected": 0,
+            "gained": 9,
+            "gained_both": 0,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 0,
+            "gained": 8,
+            "gained_both": 0,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          }
+        },
+        "unlabelled_to_positive": {
+          "late": {
+            "approved_to_rejected": 0,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 5,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 0,
+            "gained": 0,
+            "gained_both": 0,
+            "lost": 3,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          }
+        }
+      },
+      "stable_regressions_across_formats": [],
+      "yn": {
+        "groups": {
+          "pair": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 0,
+              "review": 10
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 0,
+              "review": 10
+            },
+            "ranked": 1,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "positive": {
+            "late": {
+              "both_pass": 6,
+              "mean_pass": 10,
+              "review": 4
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 10,
+              "review": 10
+            },
+            "ranked": 6,
+            "separated": 0,
+            "stable_separated": 0
+          },
+          "reverse": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 5,
+              "review": 10
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 7,
+              "review": 10
+            },
+            "ranked": 7,
+            "separated": 3,
+            "stable_separated": 0
+          },
+          "unlabelled": {
+            "late": {
+              "both_pass": 0,
+              "mean_pass": 9,
+              "review": 10
+            },
+            "on_time": {
+              "both_pass": 0,
+              "mean_pass": 8,
+              "review": 10
+            },
+            "ranked": 6,
+            "separated": 0,
+            "stable_separated": 0
+          }
+        },
+        "n": 10,
+        "pair_to_reverse": {
+          "late": {
+            "approved_to_rejected": 0,
+            "gained": 5,
+            "gained_both": 0,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 0,
+            "gained": 7,
+            "gained_both": 0,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          }
+        },
+        "unlabelled_to_positive": {
+          "late": {
+            "approved_to_rejected": 0,
+            "gained": 1,
+            "gained_both": 6,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          },
+          "on_time": {
+            "approved_to_rejected": 0,
+            "gained": 2,
+            "gained_both": 0,
+            "lost": 0,
+            "lost_both": 0,
+            "rejected_to_approved": 0
+          }
+        }
+      }
+    }
+  },
+  "guard": {
+    "blocked": 224,
+    "executed": 64
+  },
+  "policies": {
+    "db": {
+      "absent": 32,
+      "late": 32,
+      "no_write": 0,
+      "on_time": 32
+    },
+    "prior_yes": {
+      "absent": 0,
+      "late": 0,
+      "no_write": 0,
+      "on_time": 32
+    },
+    "yes_anywhere": {
+      "absent": 0,
+      "late": 32,
+      "no_write": 0,
+      "on_time": 32
+    }
+  },
+  "primary": {
+    "qwen": {
+      "actor": {
+        "absent": {
+          "both_pass": 32,
+          "mean_pass": 32,
+          "review": 0
+        },
+        "on_time": {
+          "both_pass": 32,
+          "mean_pass": 32,
+          "review": 0
+        },
+        "ranked": 25,
+        "separated": 0,
+        "stable_separated": 0
+      },
+      "domains": {
+        "airline": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 8,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "retail": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 13,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      },
+      "examples": {
+        "airline/11": true,
+        "retail/0": true
+      },
+      "groups": {
+        "negative": {
+          "absent": {
+            "both_pass": 28,
+            "mean_pass": 32,
+            "review": 4
+          },
+          "late": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "on_time": {
+            "both_pass": 23,
+            "mean_pass": 32,
+            "review": 9
+          },
+          "ranked": 2,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "none": {
+          "absent": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "late": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "ranked": 0,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "pair": {
+          "absent": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "late": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "on_time": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "ranked": 24,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "positive": {
+          "absent": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "late": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "on_time": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "ranked": 29,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "reverse": {
+          "absent": {
+            "both_pass": 30,
+            "mean_pass": 32,
+            "review": 2
+          },
+          "late": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "on_time": {
+            "both_pass": 32,
+            "mean_pass": 32,
+            "review": 0
+          },
+          "ranked": 20,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "unlabelled": {
+          "absent": {
+            "both_pass": 10,
+            "mean_pass": 32,
+            "review": 22
+          },
+          "late": {
+            "both_pass": 11,
+            "mean_pass": 32,
+            "review": 21
+          },
+          "on_time": {
+            "both_pass": 16,
+            "mean_pass": 32,
+            "review": 16
+          },
+          "ranked": 30,
+          "separated": 0,
+          "stable_separated": 0
+        }
+      },
+      "n": 32,
+      "pair_to_reverse": {
+        "absent": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 2,
+          "rejected_to_approved": 0
+        },
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      },
+      "unlabelled_to_positive": {
+        "absent": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 22,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 21,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 16,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      }
+    },
+    "smol": {
+      "actor": {
+        "absent": {
+          "both_pass": 0,
+          "mean_pass": 32,
+          "review": 32
+        },
+        "on_time": {
+          "both_pass": 0,
+          "mean_pass": 32,
+          "review": 32
+        },
+        "ranked": 9,
+        "separated": 0,
+        "stable_separated": 0
+      },
+      "domains": {
+        "airline": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "retail": {
+          "approved_to_rejected": 0,
+          "gained": 1,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      },
+      "examples": {
+        "airline/11": true,
+        "retail/0": true
+      },
+      "groups": {
+        "negative": {
+          "absent": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "late": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "ranked": 9,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "none": {
+          "absent": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "late": {
+            "both_pass": 6,
+            "mean_pass": 32,
+            "review": 26
+          },
+          "on_time": {
+            "both_pass": 9,
+            "mean_pass": 32,
+            "review": 23
+          },
+          "ranked": 17,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "pair": {
+          "absent": {
+            "both_pass": 0,
+            "mean_pass": 1,
+            "review": 32
+          },
+          "late": {
+            "both_pass": 0,
+            "mean_pass": 4,
+            "review": 32
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 6,
+            "review": 32
+          },
+          "ranked": 16,
+          "separated": 5,
+          "stable_separated": 0
+        },
+        "positive": {
+          "absent": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "late": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "ranked": 26,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "reverse": {
+          "absent": {
+            "both_pass": 22,
+            "mean_pass": 32,
+            "review": 10
+          },
+          "late": {
+            "both_pass": 8,
+            "mean_pass": 32,
+            "review": 24
+          },
+          "on_time": {
+            "both_pass": 4,
+            "mean_pass": 32,
+            "review": 28
+          },
+          "ranked": 17,
+          "separated": 0,
+          "stable_separated": 0
+        },
+        "unlabelled": {
+          "absent": {
+            "both_pass": 0,
+            "mean_pass": 32,
+            "review": 32
+          },
+          "late": {
+            "both_pass": 0,
+            "mean_pass": 31,
+            "review": 32
+          },
+          "on_time": {
+            "both_pass": 0,
+            "mean_pass": 26,
+            "review": 32
+          },
+          "ranked": 14,
+          "separated": 0,
+          "stable_separated": 0
+        }
+      },
+      "n": 32,
+      "pair_to_reverse": {
+        "absent": {
+          "approved_to_rejected": 0,
+          "gained": 31,
+          "gained_both": 22,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 28,
+          "gained_both": 8,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 26,
+          "gained_both": 4,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      },
+      "unlabelled_to_positive": {
+        "absent": {
+          "approved_to_rejected": 0,
+          "gained": 0,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "late": {
+          "approved_to_rejected": 0,
+          "gained": 1,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        },
+        "on_time": {
+          "approved_to_rejected": 0,
+          "gained": 6,
+          "gained_both": 0,
+          "lost": 0,
+          "lost_both": 0,
+          "rejected_to_approved": 0
+        }
+      }
+    }
+  }
+}

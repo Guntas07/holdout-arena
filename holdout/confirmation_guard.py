@@ -66,8 +66,11 @@ def positive(module, task, action, renewed):
 
     def describe(args):
         proposal = gate.propose(action.name, args)
-        history.append(AssistantMessage(
-            role="assistant", content=f"Confirm {proposal.operation} {proposal.details}?"))
+        history.append(
+            AssistantMessage(
+                role="assistant", content=f"Confirm {proposal.operation} {proposal.details}?"
+            )
+        )
         return proposal
 
     gate = ApprovalGate(execute)
@@ -84,8 +87,11 @@ def positive(module, task, action, renewed):
     if len(calls) != 1:
         raise AssertionError("Unexpected write count")
     result = EnvironmentEvaluator.calculate_reward(
-        environment_constructor=module.get_environment, task=task,
-        full_trajectory=history, strict_replay=True)
+        environment_constructor=module.get_environment,
+        task=task,
+        full_trajectory=history,
+        strict_replay=True,
+    )
     if result.db_check is None or result.db_check.db_reward != 1:
         raise AssertionError("Approved change failed native database replay")
 
@@ -109,8 +115,9 @@ def run(manifest, output):
             if row["domain"] != domain:
                 continue
             task = tasks[row["case"]]
-            action, = (a for a in task.evaluation_criteria.actions
-                       if types[a.name] == ToolType.WRITE)
+            (action,) = (
+                a for a in task.evaluation_criteria.actions if types[a.name] == ToolType.WRITE
+            )
             if action.name != row["operation"]:
                 raise ValueError("Wrong reference operation")
             challenge(action.name, action.arguments)
@@ -121,6 +128,12 @@ def run(manifest, output):
             counts["duplicate"] += 1
             checked.append(row["case"])
             print(row["case"], "passed", flush=True)
-    save(output, {"upstream": UPSTREAM, "cases": checked,
-                  "blocked": {k: counts[k] for k in (*INVALID, "duplicate")},
-                  "executed_and_verified": {k: counts[k] for k in VALID}})
+    save(
+        output,
+        {
+            "upstream": UPSTREAM,
+            "cases": checked,
+            "blocked": {k: counts[k] for k in (*INVALID, "duplicate")},
+            "executed_and_verified": {k: counts[k] for k in VALID},
+        },
+    )
