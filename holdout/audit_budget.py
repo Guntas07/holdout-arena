@@ -1,7 +1,7 @@
 """Minimax conditional bias for binary group advantages with a hard audit cap.
 
 The only labels accepted by Rule.advantages are the queried ones. Sample the
-indices uniformly *without replacement*. See docs/audit-budget.md for proof.
+indices uniformly *without replacement*. See docs/audit-proof.md for proof.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ class Rule:
     checked_only: bool
     weights: tuple[float, ...]  # indexed by count of matching labels
     bias: float
-    # (pass count, signed weight) annihilating all lower-degree predictions
+    # (pass count, signed weight) supporting a lower bound on the error
     dual: tuple[tuple[int, float], ...]
 
     def advantages(self, reviews: Mapping[int, int]) -> tuple[float, ...]:
@@ -53,8 +53,10 @@ def _interpolate(xs, ys, x):
     if x in xs:
         return ys[xs.index(x)]
     return sum(
-        (y * prod(x - z for z in xs if z != u) / prod(u - z for z in xs if z != u)
-         for u, y in zip(xs, ys)),
+        (
+            y * prod(x - z for z in xs if z != u) / prod(u - z for z in xs if z != u)
+            for u, y in zip(xs, ys)
+        ),
         D(0),
     )
 
@@ -79,10 +81,9 @@ def _approximation(n, terms):
             witness = tuple((v if gap >= 0 else -v) / norm for v in w)
     # Interpolate on all but one support point. The dual fixes the last.
     nodes = tuple(xs[i] for i in support[:-1])
-    targets = tuple(f[i] * (1 - best if v > 0 else 1 + best)
-                    for i, v in zip(support[:-1], witness))
+    targets = tuple(f[i] * (1 - best if v > 0 else 1 + best) for i, v in zip(support[:-1], witness))
     values = tuple(_interpolate(nodes, targets, x) for x in xs)
-    if max(abs(y / z - 1) for y, z in zip(values, f)) > best + D('1e-50'):
+    if max(abs(y / z - 1) for y, z in zip(values, f)) > best + D("1e-50"):
         raise ArithmeticError("Primal and dual disagree")
     dual = tuple((i + 1, float(v)) for i, v in zip(support, witness))
     return values, best, dual
@@ -106,7 +107,10 @@ def _validate(n, b):
 
 
 def fit(n: int, b: int, *, checked_only: bool = True) -> Rule:
-    """Construct a minimax rule for fixed n, b. No fitted model or rollout data."""
+    """Construct a signed optimum. It can reward failures, even on reviewed rows.
+
+    Use review_signs.sign_rule for per-row sign guarantees.
+    """
     _validate(n, b)
     if type(checked_only) is not bool:
         raise ValueError("checked_only must be boolean")
@@ -142,8 +146,14 @@ def subset(n: int, b: int, *, rescale: bool = False) -> Rule:
     scales = [moments(provisional, s)[0] for s in range(1, n)]
     lo, hi = min(scales), max(scales)
     factor = 2 / (lo + hi) if rescale else 1.0
-    return Rule(n, b, True, tuple(factor * v for v in w),
-                max(abs(factor * lo - 1), abs(factor * hi - 1)), ())
+    return Rule(
+        n,
+        b,
+        True,
+        tuple(factor * v for v in w),
+        max(abs(factor * lo - 1), abs(factor * hi - 1)),
+        (),
+    )
 
 
 def moments(rule: Rule, s: int) -> tuple[float, float, float]:
