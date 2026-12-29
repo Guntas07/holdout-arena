@@ -1,0 +1,10 @@
+{
+  "csv_sha256": "26b35f8261cae1d5482846f1ece6e3e5309a2f8e343a1602ad5d63755fde2d0a",
+  "key": "tabular",
+  "numpy": "2.3.5",
+  "operations": 10,
+  "protocol": "7d2fbbcb14149556764e4d673e4842a8b67885bd",
+  "python": "3.12.16",
+  "scipy": "1.17.0",
+  "updates_per_operation": 128
+}

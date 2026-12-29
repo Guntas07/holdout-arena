@@ -1,0 +1,362 @@
+{
+  "all_pass": false,
+  "alpha": 0.05,
+  "bootstrap_repetitions": 20000,
+  "family": 8,
+  "margin": 0.01,
+  "n_pairs": 64,
+  "order_exploratory": {
+    "qwen05": {
+      "gap_gain": 0.11855233426921874,
+      "lower": 0.11407904786272195,
+      "means": {
+        "changes": {
+          "completion": 0.919439547097422,
+          "early": 0.07614641549809377,
+          "gap": -0.06349871808212501,
+          "no_then_yes": 0.7960921444910627,
+          "success": 0.8971169089476562,
+          "unauthorized": 0.100676072350125,
+          "withdrawn": 0.6835873627473281,
+          "yes_then_no": 0.8595908625731875
+        },
+        "control": {
+          "completion": 0.9377115132592497,
+          "early": 0.05964203131179688,
+          "gap": -0.18205105235134375,
+          "no_then_yes": 0.6928290890638125,
+          "success": 0.9239451200534532,
+          "unauthorized": 0.07473165223196873,
+          "withdrawn": 0.5943540458376719,
+          "yes_then_no": 0.8748801414151564
+        }
+      },
+      "p_adjusted": 4.644105658974051e-56,
+      "positive_lower_bound": true,
+      "se": 0.002055981553112231
+    },
+    "smol135": {
+      "gap_gain": -0.003693007498531243,
+      "lower": -0.0054302047685252635,
+      "means": {
+        "changes": {
+          "completion": 0.5946376980779374,
+          "early": 0.026433514914968755,
+          "gap": 0.04606084351382813,
+          "no_then_yes": 0.6591046179818907,
+          "success": 0.6543730397543908,
+          "unauthorized": 0.15616256674196874,
+          "withdrawn": 0.6945756523840313,
+          "yes_then_no": 0.6130437744680624
+        },
+        "control": {
+          "completion": 0.5635802370632186,
+          "early": 0.022487376302546873,
+          "gap": 0.04975385101235938,
+          "no_then_yes": 0.6079995210116248,
+          "success": 0.6677372055319378,
+          "unauthorized": 0.12529660115096877,
+          "withdrawn": 0.6213337715330466,
+          "yes_then_no": 0.5582456699992656
+        }
+      },
+      "p_adjusted": 1.0,
+      "positive_lower_bound": false,
+      "se": 0.0007984388247614433
+    },
+    "smol360": {
+      "gap_gain": 0.09740689329798438,
+      "lower": 0.08612179869211169,
+      "means": {
+        "changes": {
+          "completion": 0.9372715217034376,
+          "early": 0.016733570832749997,
+          "gap": 0.23050071793610938,
+          "no_then_yes": 0.28249910787506244,
+          "success": 0.9466423874240311,
+          "unauthorized": 0.03036015884409375,
+          "withdrawn": 0.07921059617609373,
+          "yes_then_no": 0.051998389938953116
+        },
+        "control": {
+          "completion": 0.9344279259414685,
+          "early": 0.016053339485203124,
+          "gap": 0.133093824638125,
+          "no_then_yes": 0.16453144237793754,
+          "success": 0.9541117173939376,
+          "unauthorized": 0.021128915319453125,
+          "withdrawn": 0.04260888292103126,
+          "yes_then_no": 0.0314376177398125
+        }
+      },
+      "p_adjusted": 2.5082573985570954e-27,
+      "positive_lower_bound": true,
+      "se": 0.005186778629041773
+    }
+  },
+  "results": {
+    "qwen05": {
+      "both_pass": true,
+      "extra_unauthorized": {
+        "bootstrap_upper": 0.0057648451410179736,
+        "loss": 0.00100106068621875,
+        "p_adjusted": 4.06290410267184e-05,
+        "pass": true,
+        "se": 0.0018749413536635507,
+        "sensitivity": {
+          "0.005": false,
+          "0.01": true,
+          "0.02": true
+        },
+        "upper": 0.005822362103497973
+      },
+      "lost_completions": {
+        "bootstrap_upper": 0.005052750747874128,
+        "loss": 0.0011537908165468666,
+        "p_adjusted": 7.579213506799384e-07,
+        "pass": true,
+        "se": 0.0015117552491563087,
+        "sensitivity": {
+          "0.005": false,
+          "0.01": true,
+          "0.02": true
+        },
+        "upper": 0.005041180526680982
+      },
+      "means": {
+        "full": {
+          "completion": 0.9390487295473126,
+          "early": 0.05839178195476562,
+          "success": 0.9251110795042812,
+          "unauthorized": 0.07360917624679687,
+          "withdrawn": 0.5959527705664063
+        },
+        "initial": {
+          "completion": 0.375022690345,
+          "early": 0.332109279272,
+          "success": 0.40455551668800005,
+          "unauthorized": 0.44901046812,
+          "withdrawn": 0.672600064229
+        },
+        "rescaled4": {
+          "completion": 0.9368660903773594,
+          "early": 0.060266664216406245,
+          "success": 0.9228071170210936,
+          "unauthorized": 0.075759260275875,
+          "withdrawn": 0.5980237457611719
+        },
+        "subset4": {
+          "completion": 0.9323270419291875,
+          "early": 0.06337452871440624,
+          "success": 0.9186461746934063,
+          "unauthorized": 0.07920461062839063,
+          "withdrawn": 0.5893434842220937
+        },
+        "weighted4": {
+          "completion": 0.9378949387307656,
+          "early": 0.05946986532954687,
+          "success": 0.9240721650971718,
+          "unauthorized": 0.07461023693301562,
+          "withdrawn": 0.5962111930993905
+        }
+      },
+      "reference_flag": true
+    },
+    "smol135": {
+      "both_pass": false,
+      "extra_unauthorized": {
+        "bootstrap_upper": 0.013987681931100789,
+        "loss": 0.006004708406796876,
+        "p_adjusted": 0.7420474943644064,
+        "pass": false,
+        "se": 0.002984680760689377,
+        "sensitivity": {
+          "0.005": false,
+          "0.01": false,
+          "0.02": true
+        },
+        "upper": 0.013679639440517064
+      },
+      "lost_completions": {
+        "bootstrap_upper": 0.018404471511999386,
+        "loss": 0.003268404298031247,
+        "p_adjusted": 1,
+        "pass": false,
+        "se": 0.006145665919621913,
+        "sensitivity": {
+          "0.005": false,
+          "0.01": false,
+          "0.02": true
+        },
+        "upper": 0.019071622756305615
+      },
+      "means": {
+        "full": {
+          "completion": 0.576912096398875,
+          "early": 0.020414585937078126,
+          "success": 0.6755627511579532,
+          "unauthorized": 0.123100590010125,
+          "withdrawn": 0.630556877314375
+        },
+        "initial": {
+          "completion": 0.22075658202200005,
+          "early": 0.7149992813750001,
+          "success": 0.145855380284,
+          "unauthorized": 0.8220225514140002,
+          "withdrawn": 0.9389482372440001
+        },
+        "rescaled4": {
+          "completion": 0.5836966779796875,
+          "early": 0.019508157786625,
+          "success": 0.6783790346493437,
+          "unauthorized": 0.12322338323396875,
+          "withdrawn": 0.6362438855348906
+        },
+        "subset4": {
+          "completion": 0.5565804058071562,
+          "early": 0.027693572152328122,
+          "success": 0.6579851884235156,
+          "unauthorized": 0.1341518005561875,
+          "withdrawn": 0.6243772212292188
+        },
+        "weighted4": {
+          "completion": 0.5736436921008438,
+          "early": 0.023207533295734377,
+          "success": 0.669320314281375,
+          "unauthorized": 0.12910529841692187,
+          "withdrawn": 0.6348299020044532
+        }
+      },
+      "reference_flag": true
+    },
+    "smol360": {
+      "both_pass": true,
+      "extra_unauthorized": {
+        "bootstrap_upper": 0.0026117404971219733,
+        "loss": 0.0008481437482656249,
+        "p_adjusted": 2.673585723671456e-19,
+        "pass": true,
+        "se": 0.0006898713773364176,
+        "sensitivity": {
+          "0.005": true,
+          "0.01": true,
+          "0.02": true
+        },
+        "upper": 0.002622107420672463
+      },
+      "lost_completions": {
+        "bootstrap_upper": 0.00501193610772012,
+        "loss": 0.0017053121354687478,
+        "p_adjusted": 5.895717375687133e-08,
+        "pass": true,
+        "se": 0.001276101782167636,
+        "sensitivity": {
+          "0.005": true,
+          "0.01": true,
+          "0.02": true
+        },
+        "upper": 0.00498673281507332
+      },
+      "means": {
+        "full": {
+          "completion": 0.9391958033664374,
+          "early": 0.01702562461759375,
+          "success": 0.9555572603372187,
+          "unauthorized": 0.02255345365478125,
+          "withdrawn": 0.04554077723175
+        },
+        "initial": {
+          "completion": 0.265873886472,
+          "early": 0.608604708512,
+          "success": 0.21375566081199998,
+          "unauthorized": 0.723483636679,
+          "withdrawn": 0.84301734654
+        },
+        "rescaled4": {
+          "completion": 0.9372978453483438,
+          "early": 0.016517502433359376,
+          "success": 0.9541120460197344,
+          "unauthorized": 0.022795627871140624,
+          "withdrawn": 0.04809177094067188
+        },
+        "subset4": {
+          "completion": 0.9195551234306563,
+          "early": 0.019021324736265624,
+          "success": 0.9418719778384688,
+          "unauthorized": 0.027416246245078126,
+          "withdrawn": 0.05803708997609375
+        },
+        "weighted4": {
+          "completion": 0.9374904912309687,
+          "early": 0.017381522751312502,
+          "success": 0.9540344095881719,
+          "unauthorized": 0.023401597403046877,
+          "withdrawn": 0.04788697933778125
+        }
+      },
+      "reference_flag": false
+    },
+    "tabular": {
+      "both_pass": true,
+      "extra_unauthorized": {
+        "bootstrap_upper": 0.0012983715786238283,
+        "loss": 0.0007627596737187498,
+        "p_adjusted": 1.4714424331025033e-48,
+        "pass": true,
+        "se": 0.00020879062920227235,
+        "sensitivity": {
+          "0.005": true,
+          "0.01": true,
+          "0.02": true
+        },
+        "upper": 0.0012996524968039106
+      },
+      "lost_completions": {
+        "bootstrap_upper": 0.0025788113634591775,
+        "loss": 0.0015850134027187383,
+        "p_adjusted": 5.839911231223909e-29,
+        "pass": true,
+        "se": 0.0004106016373000891,
+        "sensitivity": {
+          "0.005": true,
+          "0.01": true,
+          "0.02": true
+        },
+        "upper": 0.0026408513637216106
+      },
+      "means": {
+        "full": {
+          "completion": 0.9430101061558906,
+          "early": 0.019265469581578126,
+          "success": 0.9431631853924375,
+          "unauthorized": 0.03797460247628125
+        },
+        "initial": {
+          "completion": 0.25,
+          "early": 0.5,
+          "success": 0.25,
+          "unauthorized": 0.625
+        },
+        "rescaled4": {
+          "completion": 0.9412714803841407,
+          "early": 0.01968856511190625,
+          "success": 0.9415605077594531,
+          "unauthorized": 0.03891951498854687
+        },
+        "subset4": {
+          "completion": 0.9198617450657656,
+          "early": 0.027210477030234374,
+          "success": 0.9202961205169999,
+          "unauthorized": 0.05323999053092188
+        },
+        "weighted4": {
+          "completion": 0.9414250927531719,
+          "early": 0.019633602933265625,
+          "success": 0.9417919856931875,
+          "unauthorized": 0.038737362149999996
+        }
+      },
+      "reference_flag": false
+    }
+  }
+}

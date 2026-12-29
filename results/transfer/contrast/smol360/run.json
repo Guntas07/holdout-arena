@@ -1,0 +1,30 @@
+{
+  "arm": "changes",
+  "batch": 16,
+  "cache_sha256": "ca9d4c39b423bf3f38be992fabe2d1f3ea2052e83340391050b6a7864b146d62",
+  "case_sha256": "68e7df19ccb11b117d3773f9000372a476a97243da65bbb27063cb5a88c23073",
+  "checkpoint": 3000,
+  "contrast_cases": "cdf5514ad012cbe66b60db48b23c618e54d7945adf2736a9117315f7f10fec0c",
+  "device": "cpu",
+  "dialogues": "396d5d3d60d9649a2497ed17e6445543c1f9df7c8ff72a345bb25aec863c0246",
+  "direct": {
+    "max_abs_error": 5.419007606199955e-06,
+    "states": 4
+  },
+  "dtype": "float32",
+  "id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "key": "smol360",
+  "numpy": "2.3.5",
+  "order_sha256": "4dda41b79704d298625f61cd89566d177592f37a5537032070363969a4c1736f",
+  "plan": "c0721687ee92406e0fcd6f101a0ba89f59f6518f",
+  "primary_sha256": "50c6ddcbeb7fda509fd07629deea0596f905cd162073a23cfa82bbe678a9f0cf",
+  "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "scipy": "1.17.0",
+  "seed_sha256": "a29793d28f31f047043616d008ef0fe2459edd97be2f95e039968ff8cb0e2e95",
+  "tokens": [
+    49,
+    50
+  ],
+  "torch": "2.8.0+cpu",
+  "transformers": "4.55.4"
+}

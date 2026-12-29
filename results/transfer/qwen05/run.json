@@ -1,0 +1,30 @@
+{
+  "adapter_sha256": "c54942e31db2d09cbd26d7f79404df2cf1dd49038fea41f16a1ca13c33f2b686",
+  "arm": "weighted4",
+  "batch": 16,
+  "cache_sha256": "e77e3fe0d275e60b2c6302e90fc37dad5becf64267ff6501e4db977bc3beacb1",
+  "checkpoint": 1000,
+  "csv_sha256": "573e71050f06ab5c32a47a87c4f4413b8fe8e09c0b08ed72c553778e97721cb7",
+  "device": "cpu",
+  "dialogues": "396d5d3d60d9649a2497ed17e6445543c1f9df7c8ff72a345bb25aec863c0246",
+  "direct": {
+    "max_abs_error": 4.091431279018565e-05,
+    "states": 7,
+    "tolerance": 0.001
+  },
+  "dtype": "float32",
+  "id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "key": "qwen05",
+  "numpy": "2.3.5",
+  "parameters": 897,
+  "protocol": "7d2fbbcb14149556764e4d673e4842a8b67885bd",
+  "python": "3.12.16",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "scipy": "1.17.0",
+  "tokens": [
+    32,
+    33
+  ],
+  "torch": "2.8.0+cpu",
+  "transformers": "4.55.4"
+}
