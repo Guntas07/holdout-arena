@@ -61,11 +61,11 @@ def inputs(manifest):
 class Local:
     """Low-level access pinned to llama-cpp-python 0.3.16. CPU only."""
 
-    def __init__(self, path, threads):
+    def __init__(self, path, threads, context=512):
         import llama_cpp
         if llama_cpp.__version__ != "0.3.16":
             raise RuntimeError("Use llama-cpp-python==0.3.16 for access to final logits")
-        self.net = llama_cpp.Llama(model_path=str(path), n_ctx=512, n_batch=512,
+        self.net = llama_cpp.Llama(model_path=str(path), n_ctx=context, n_batch=512,
                                    n_threads=threads, n_threads_batch=threads, seed=42,
                                    n_gpu_layers=0, use_mmap=False, verbose=False)
         self.previous = []
@@ -95,10 +95,16 @@ class Local:
 
 
 def run(manifest, model, weights, output, threads):
+    work = dict(inputs(json.loads(Path(manifest).read_text())))
+    score(work, model, weights, output, threads)
+
+
+def score(work, model, weights, output, threads, context=512):
     if digest(weights) != MODELS[model]:
         raise ValueError(f"Wrong weights for {model}")
-    work = dict(inputs(json.loads(Path(manifest).read_text())))
-    net = Local(weights, threads)
+    if threads < 1:
+        raise ValueError("Thread count must be positive")
+    net = Local(weights, threads, context)
     try:
         queue = []
         for key, pair in work.items():

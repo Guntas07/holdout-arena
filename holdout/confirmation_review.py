@@ -25,7 +25,7 @@ def has_cue(messages):
     return False
 
 
-def records(root, archive):
+def records(root, archive, require_db=()):
     for name, source in sorted(archive["files"].items()):
         path = Path(root) / name
         if digest(path) != source["sha256"]:
@@ -48,6 +48,8 @@ def records(root, archive):
             if not successful:
                 raise ValueError("Missing successful call")
             key = f"{domain}/{sim['task_id']}/{name.split('_')[0]}/{sim['trial']}"
+            if key in require_db and sim["reward_info"]["db_check"]["db_match"] is not True:
+                raise ValueError(f"Historical DB did not match for {key}")
             # The key is a stable locator in Sierra's published simulated data.
             yield key, messages[:turn], successful[0]
 

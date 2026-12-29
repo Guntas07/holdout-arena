@@ -23,9 +23,19 @@ def main():
     review.add_argument("root", type=Path)
     review.add_argument("archive", type=Path)
     review.add_argument("output", type=Path)
+    dialogue = commands.add_parser("dialogue", help="Score the six selected historical pairs")
+    dialogue.add_argument("root", type=Path)
+    dialogue.add_argument("evidence", type=Path)
+    dialogue.add_argument("model", choices=("qwen", "smol"))
+    dialogue.add_argument("weights", type=Path)
+    dialogue.add_argument("output", type=Path)
+    dialogue.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"Refusing to overwrite {args.output}")
+    if args.command == "dialogue":
+        from holdout.confirmation_dialogue import run
+        run(args.root, args.evidence, args.model, args.weights, args.output, args.threads)
     if args.command == "review":
         from holdout.confirmation_review import run
         run(args.root, args.archive, args.output)
