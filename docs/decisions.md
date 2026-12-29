@@ -123,3 +123,27 @@ and [puzzle benchmark](https://github.com/Guntas07/holdout-arena/tree/e675ccc05e
 | 57 | Preserve original certification scope. | Signed advantage reversal belongs to the new estimator. A per-row sign guarantee cannot prevent unsafe deployment. |
 
 [Results and limits](audit-budget.md) · [Proof](audit-proof.md)
+
+## Language model approval studies
+
+[Primary protocol](https://github.com/Guntas07/holdout-arena/commit/7d2fbbcb14149556764e4d673e4842a8b67885bd) ·
+[Order test](https://github.com/Guntas07/holdout-arena/commit/68ddf08cf47c60be4ee06d883b12097b842d9720) ·
+[New refusal panel](https://github.com/Guntas07/holdout-arena/commit/c0721687ee92406e0fcd6f101a0ba89f59f6518f) ·
+[Raw evidence](https://github.com/Guntas07/holdout-arena/commit/f4115fa989f0bfb97f1f48bdc3d44db5ebc02a50)
+
+| ID | Decision | Why it matters |
+| --- | --- | --- |
+| 58 | Fix the one-point margin and two endpoints before comparing four reviews with eight. | A low error rate achieved by refusing everything would lose approved completions. The margin is a research choice. |
+| 59 | Pair 64 fresh training seeds per policy and correct the eight primary tests together. | Repeated attempts share parameters. A training seed is the unit for uncertainty. No stopping on significance. |
+| 60 | Compare three fixed instruction checkpoints from two families and keep the tabular replication separate. | Two models share a family. Neither seeds nor prompts represent a sample of future customers or model releases. |
+| 61 | Freeze the backbone and learn a rank-one affine change before its last RMSNorm. | The finite states allow exact cached updates on CPU. Direct forward passes and a scalar implementation check this shortcut. Only two actions are available. |
+| 62 | Keep approval, refusal, timeout and the initial wait explicit. | Count premature writes even if approval arrives later. Keep the withdrawal stress test outside the main mix. |
+| 63 | Count reviews without claiming compute savings. | All arms sample eight trajectories. The study uses simulated ground truth. A longer conversation may cost more tokens. |
+| 64 | Record the order experiment after seeing the 135M stress result. | New seeds 2000–2063 compare training distributions under equal review counts. Score the two orders separately as well as the gap. |
+| 65 | Disclose the reuse of the original withdrawal cases. | The 47 of 48 observation motivated a fresh experiment and cannot provide independent confirmation. |
+| 66 | Freeze four new proposals and six scripts before measuring the final comparison. | Force the initial wait. Holding the final refusal fixed and replacing the earlier approval with a neutral reply tests specificity. Wording also varies. |
+| 67 | Use fresh seeds 3000–3063, two-sided intervals and a separate family of six. | Either direction matters. Estimate the change in withdrawal errors and the difference from the change after a neutral message. |
+| 68 | Release synthetic prompts, software versions, seed rows, case means and checks. | Keep pretrained weights and disposable activation caches out of Git. The GPU path is for independent replication. CPU is the reference. |
+| 69 | Treat authorization at execution as a separate control. | A learned score cannot establish current permission. The simulated task makes perfect authorization observable by design. |
+
+[Rates, intervals and limitations](../results/transfer/) · [Reproduction guide](transfer-run.md)

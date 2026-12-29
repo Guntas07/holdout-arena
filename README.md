@@ -1,6 +1,32 @@
 # Holdout Arena
 
-**Can an RL update reward a failure the reviewer correctly flagged?**
+## Customer approval in a simulated RL environment
+
+We trained small adapters on three open-weight models. On new requests
+where customers withdrew permission, agents trained with changes of mind
+were **3.43 to 9.73 percentage points more likely to act**. Error rates
+also rose when the first message was neutral. This comparison holds the
+number of reviews fixed and forces agents to wait for both messages.
+
+A separate comparison tested four trusted reviews versus eight per update.
+Two models met the one-point margin on unauthorized actions and approved
+completion. The third was inconclusive. All estimates use fixed synthetic
+requests, with uncertainty over 64 paired training seeds per experiment.
+
+[Results and seed files](results/transfer/) · [CPU and cloud instructions](docs/transfer-run.md) ·
+[Study decisions](docs/decisions.md#language-model-approval-studies)
+
+```sh
+# Print a short summary with the standard library
+python -m checks.approval_readout
+
+# Recompute the statistics from the published evidence with Python 3.12
+python -m pip install -r requirements-transfer.txt
+python transfer.py verify --with-order
+python -m holdout.transfer.contrast --verify
+```
+
+## Can an RL update reward a failure the reviewer correctly flagged?
 
 We studied how to estimate the group-relative training signal when only a
 fixed number of attempts can be checked. In a group of 32 with four reviews,

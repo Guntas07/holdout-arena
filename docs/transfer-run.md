@@ -2,7 +2,8 @@
 
 Three tests share the same three frozen language models. One compares four
 trusted reviews with eight. The second changes the mix of replies while
-keeping four reviews. The third uses fresh refusals and forces the first wait. All interactions are synthetic. The code cannot
+keeping four reviews. The third uses fresh refusals and forces the first wait.
+All interactions are synthetic. The code cannot
 book a flight or modify a real account.
 
 ## Check the published numbers on a laptop
