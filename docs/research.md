@@ -2,7 +2,9 @@
 
 **Working study, December 2026.** All results below are local simulations.
 The learner analysis uses actual tabular Q-learning. The language-model
-comparison is available to run and has no reported scores here.
+comparison for the courier task is available to run and has no reported
+scores here. See the [separate confirmation study](confirmation.md) for
+local language-model measurements in two external task domains.
 
 [Original plan](study-plan.md) · [Learner plan](learner-plan.md) ·
 [Fresh-board follow-up](extension-plan.md) · [Design decisions](decisions.md)

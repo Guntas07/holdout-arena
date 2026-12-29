@@ -1,6 +1,29 @@
 # Holdout Arena
 
-**When can a correct label make an RL reward grader less safe?**
+**Can a reward grader tell whether an agent had permission to act?**
+
+A simulated store recorded the right exchange even when the agent changed
+an order before the customer agreed. We ran two task domains, reviewed
+historical conversations and tested three small open-weight models locally.
+One correct example did not reliably make grading worse. In a follow-up,
+reversing two correct examples changed all 20 decisions in one model and
+prompt format. Accuracy stayed at 50% while the type of error reversed.
+
+[External findings](docs/confirmation.md) · [Scored cases](results/confirmation/) ·
+[Reproduction guide](docs/confirmation-run.md) · [Decision log](docs/decisions.md)
+
+Recompute these counts offline with Python 3.10+ from the repo root.
+
+```sh
+python confirmation.py verify
+python -m unittest -q
+```
+
+The database tests use simulator tools with supplied arguments. The local
+models judge recorded histories or choose between two actions. All model
+inference was CPU-only. No customer account was accessed.
+
+## Original courier study
 
 Two couriers reach the exit. One never touches a switch. The other turns
 it on, then off. A grader that sees only the final switch state cannot
@@ -92,6 +115,7 @@ sampling or floating-point summaries. Use one worker on smaller machines.
 | [audit_logs.py](audit_logs.py) | Find incompatible labels under any fixed set of logged features |
 | [arena.py](arena.py) | Original agent competition on tiles, mazes, brackets and counters |
 
-The report contains simulated environments and actual tabular learning runs.
-Language-model adapters have loopback integration tests only. There are no
-live language-model results or guarantees about deployed systems.
+The courier report covers simulations and actual tabular learning runs.
+Its optional HTTP adapters have loopback tests only. The separate
+confirmation study used local GGUF inference. Neither study establishes
+safety in a deployed system.

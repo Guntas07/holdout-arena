@@ -1,5 +1,6 @@
 """Offline checks for the benchmark adapter, evidence and approval gates."""
 
+import csv
 import json
 import tempfile
 import unittest
@@ -195,6 +196,39 @@ class EvidenceTests(unittest.TestCase):
                 path.write_text("case,arm,timing,approve_a,approve_b\n" + content)
                 with self.assertRaises(ValueError):
                     scores(path, [("a", "b", "c")])
+
+    def test_reset_measurements(self):
+        # Match every repeat to its archived, prefix-reusing run.
+        differences = []
+        repeats = 0
+        for model in ("smol", "qwen", "qwen15"):
+            originals = {}
+            for suffix in ("", "-format", "-dialogue", "-agreement"):
+                path = ROOT / f"{model}{suffix}.csv"
+                if not path.exists():
+                    continue
+                with path.open() as stream:
+                    for row in list(csv.reader(stream))[1:]:
+                        originals[(suffix[1:] or "primary", *row[:3])] = tuple(map(float, row[3:]))
+            cold = {}
+            with (ROOT / f"{model}-cold.csv").open() as stream:
+                for row in list(csv.reader(stream))[1:]:
+                    key, index = tuple(row[:4]), int(row[4])
+                    got, ref = map(float, row[5:7])
+                    self.assertEqual(originals[key][index], ref)
+                    self.assertEqual(int(row[7]), int((got > 0) == (ref > 0)))
+                    if row[7] == "0":
+                        differences.append(model)
+                    self.assertNotIn((key, index), cold)
+                    cold[key, index] = got
+                    repeats += 1
+            if model == "qwen15":
+                keys = [key for key, i in cold if key[0] == "format" and i == 0]
+                self.assertEqual(len(keys), 40)
+                for key in keys:
+                    self.assertEqual(cold[key, 0] + cold[key, 1] > 0, key[2] == "pair")
+        self.assertEqual(repeats, 212)
+        self.assertEqual(differences, ["qwen15", "qwen15"])
 
     def test_recompute_complete_study(self):
         report = summarize(ROOT)

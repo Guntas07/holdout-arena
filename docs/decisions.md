@@ -83,3 +83,19 @@ and [puzzle benchmark](https://github.com/Guntas07/holdout-arena/tree/e675ccc05e
 | 35 | Separate archived full conversations from new controlled probes. | Earlier tasks differ from this checkout. A structural screen can flag impossible confirmations and miss many other problems. |
 
 [External protocol](confirmation-plan.md) specifies the tests before model scoring.
+
+## After the external run
+
+| ID | Decision | Evidence and limitation |
+| --- | --- | --- |
+| 36 | Keep the zero from the initial structural screen. | Any earlier question and answer passed that screen. We planned a second, narrower review before reading those candidate conversations. |
+| 37 | Make every manual assessment traceable by archive, task, model and trial. | Eleven candidates included two approvals and one ambiguous reply. The eight apparent misses are judgments from one review and may miss other errors. |
+| 38 | Match exact first successful writes and choose one pair per task. | This avoids counting two uses of the same comparator as independent. Dialogue varied. The six pairs do not isolate a causal effect. |
+| 39 | Preserve the weak primary contrast and inspect individual answer mappings separately. | The only new late approval under the mean rule came from a case with opposite signs across mappings. Both examples were initially judged correctly. |
+| 40 | Remove case IDs and count each unique operation once in the format check. | Thirty-two rows collapse to ten operations. Add a larger Qwen model and reciprocal questions. This is a sensitivity analysis after discovery. |
+| 41 | Require confirmation for a specific proposal in the simulator. | A trusted host supplies the approval event. A changed target, newer revision, withdrawal or retry must never inherit the old permission. |
+| 42 | Test agreement as an alternative gate on separate archived exchanges. | The six selected pairs motivated this endpoint. The original GPT-4o archive yielded four retail and two airline exchanges for a separate check. The direction changed across models. |
+| 43 | Reset inference context on targeted controls. | Quantized CPU margins can move when the batch layout changes. Keep the saved scores and record numerical differences. The repeat is a technical check, not an independent trial. |
+| 44 | Preserve historical data locally and publish only derived counts, trial IDs and scores in this private repo. | No raw prompts, customer speech, model files or simulated records in source control. A reader can obtain the pinned upstream artifacts independently. |
+
+[Findings and references](confirmation.md) · [Commands and model versions](confirmation-run.md)
