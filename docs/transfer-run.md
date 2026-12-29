@@ -1,8 +1,8 @@
 # Run the approval experiments
 
-Two tests share the same three frozen language models. One compares four
-trusted reviews with eight. The other changes the mix of replies while
-keeping four reviews. All interactions are synthetic. The code cannot
+Three tests share the same three frozen language models. One compares four
+trusted reviews with eight. The second changes the mix of replies while
+keeping four reviews. The third uses fresh refusals and forces the first wait. All interactions are synthetic. The code cannot
 book a flight or modify a real account.
 
 ## Check the published numbers on a laptop
@@ -17,6 +17,8 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-transfer.txt
 .venv/bin/python transfer.py verify
 .venv/bin/python transfer.py verify --with-order
+.venv/bin/python -m holdout.transfer.contrast --verify
+.venv/bin/python -m checks.approval_readout
 ```
 
 These commands check the seed files against their recorded hashes, require
@@ -48,7 +50,7 @@ DEVICE=cpu bash scripts/approval-study.sh runs/partial
 ```
 
 - MODEL accepts smol135, smol360, qwen05 or all. Only all includes the
-  tabular control, cross-model summaries and per-case reconstruction.
+  tabular control, cross-model summaries, per-case reconstruction and fresh refusal panel.
 - The runner resumes at completed model boundaries and checks cached files.
   Rerun the same command after an interruption. Keep the same checkout,
   environment, device and batch size. Use one process per output directory.
@@ -70,23 +72,28 @@ DEVICE=cpu bash scripts/approval-study.sh runs/partial
 
 ## Bring back the evidence
 
-Read **combined.json** for both families of tests. Rates are fractions.
-**cases.csv** contains 16 held-out prompts per model and arm, averaged
+Read **combined.json** for the first two studies and **contrast/summary.json**
+for the six paired estimates on fresh refusals. Rates are fractions.
+The top-level **cases.csv** contains 16 held-out prompts per model and arm, averaged
 over training seeds. In each model directory **run.json** records the
-checkpoint, software and direct checks, and **seeds.csv** has one row per
-arm and seed. Keep the local adapter and feature files if you plan to resume.
+checkpoint, software and direct checks. The primary and order **seeds.csv**
+have one row per arm and seed. For the fresh test, **contrast/** holds both
+arms together per seed in **seeds.csv** and per prompt pair in **cases.csv**.
+The first index in each pair is the proposal, the second is the script.
+Both start at zero in [contrast_cases.py](../holdout/transfer/contrast_cases.py). Keep the local adapter and feature files if you plan to resume.
 For analysis elsewhere, from the repo root export only the evidence.
+The following example uses the output folder from the GPU command.
 
 ```sh
-tar -czf approval-evidence.tar.gz -C runs/cloud \
-  summary.json combined.json cases.csv \
-  $(cd runs/cloud && find . -type f \( -name seeds.csv -o -name run.json \) | sort)
+(cd runs/cloud && find . -type f \( -name '*.csv' -o -name '*.json' \) -print0 |
+  tar -czf ../../approval-evidence.tar.gz --null -T -)
 ```
 
 Copy the archive off an ephemeral instance before stopping it. To check the
 export on another machine, extract it under runs/returned and run
-`python transfer.py verify --with-order --out runs/returned` with the
-statistics dependencies. To replay every language-model seed against your
+`python transfer.py verify --with-order --out runs/returned` and
+`python -m holdout.transfer.contrast --verify --out runs/returned`
+with the statistics dependencies. To replay the first two language-model studies against your
 **local** activation caches use
 `python -m checks.approval_cases --out runs/cloud` with the same environment
 and OPENBLAS_NUM_THREADS=1. Report any discrepancy alongside the exact
@@ -113,7 +120,7 @@ the cache on specified states. The tests also compare the batched updates
 with a scalar rollout implementation and the derivative with autograd.
 
 [Primary plan](approval-transfer-plan.md) · [Order follow-up](approval-order-plan.md) ·
-[Weighting rule](audit-proof.md) · [Decision log](decisions.md)
+[Fresh refusal pairs](approval-contrast-plan.md) · [Weighting rule](audit-proof.md) · [Decision log](decisions.md)
 
 The pinned models are [SmolLM2 135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct),
 [SmolLM2 360M](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct)

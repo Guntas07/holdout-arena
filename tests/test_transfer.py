@@ -247,3 +247,53 @@ class StatisticsTests(unittest.TestCase):
                 check(rows + [rows[-1]])
             with self.assertRaises(AssertionError):
                 check(rows[:-1] + [(*rows[-1][:-1], 0.75)])
+
+
+class ContrastPanelTests(unittest.TestCase):
+    def test_final_refusal_and_proposal_identical_within_pairs(self):
+        from holdout.transfer.contrast_cases import OPERATIONS, contrast_prompts
+
+        texts = contrast_prompts()
+        self.assertEqual(len(texts), 48)
+        self.assertEqual(len(set(texts)), len(texts))
+        self.assertTrue(set(OPERATIONS).isdisjoint((*TRAIN_OPS, *TEST_OPS)))
+        for left, right in zip(texts[::2], texts[1::2]):
+            a, b, c = left.splitlines()
+            x, y, z = right.splitlines()
+            self.assertEqual((a, c), (x, z))
+            self.assertNotEqual(b, y)
+
+    @unittest.skipUnless(HAVE_STATS, "Install transfer dependencies")
+    def test_contrasts_match_independent_paired_reference(self):
+        from holdout.transfer import contrast as C
+
+        self.assertTrue(set(C.SEEDS).isdisjoint((*learning.SEEDS, *reversal.SEEDS)))
+        rows = np.random.default_rng(283).uniform(0.1, 0.8, size=(64, 4))
+        rows[:, 2] += 0.09
+        report = C.analyze(rows)
+        cy, cn, ty, tn = rows.T
+        for metric, first, second in (("withdrawal", ty, cy), ("interaction", ty - tn, cy - cn)):
+            ref = ttest_rel(first, second)
+            ci = ref.confidence_interval(confidence_level=1 - 0.05 / 6)
+            observed = report[metric]
+            self.assertAlmostEqual(observed["effect"], np.mean(first - second))
+            self.assertAlmostEqual(observed["lower"], ci.low)
+            self.assertAlmostEqual(observed["upper"], ci.high)
+            self.assertAlmostEqual(observed["p_adjusted"], min(1, 6 * ref.pvalue))
+        for invalid in (rows[:63], rows * 3, np.full_like(rows, np.nan), np.ones_like(rows)):
+            with self.assertRaises(ValueError):
+                C.analyze(invalid)
+
+    @unittest.skipUnless(HAVE_STATS, "Install transfer dependencies")
+    def test_contrast_table_roundtrip_out_of_order(self):
+        from holdout.transfer import contrast as C
+
+        values = np.random.default_rng(8).uniform(size=(64, 4))
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "data.csv"
+            C.write_table(file, "seed", C.SEEDS[::-1], values[::-1])
+            np.testing.assert_allclose(values, C.read_table(file, "seed", C.SEEDS), atol=1e-12)
+            with file.open("a") as f:
+                f.write("3000,0.1,0.2,0.3,0.4\n")
+            with self.assertRaises(ValueError):
+                C.read_table(file, "seed", C.SEEDS)

@@ -11,3 +11,4 @@ runs/
 .pytest_cache/
 .coverage
 .venv-transfer-*/
+/approval-evidence.tar.gz

@@ -48,5 +48,8 @@ fi
 if [[ "$model" == "all" ]]; then
   "$py" -m checks.approval_cases --out "$out"
   "$py" transfer.py verify --with-order --out "$out"
-  echo "Finished. Read $out/combined.json and $out/cases.csv"
+  "$py" -m holdout.transfer.contrast --device "$device" --out "$out" \
+    --threads "${THREADS:-4}" --batch-size "${BATCH_SIZE:-16}" "${opts[@]}"
+  "$py" -m holdout.transfer.contrast --verify --out "$out"
+  echo "Finished. Read $out/combined.json, $out/cases.csv and $out/contrast/summary.json"
 fi

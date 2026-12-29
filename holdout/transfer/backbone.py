@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 
+from .contrast_cases import contrast_prompts
 from .dialogues import SYSTEM, cases
 from .order_cases import order_prompts
 
@@ -53,7 +54,7 @@ def prompts():
     )
 
 
-def load(key, device, weights=None, *, order=False):
+def load(key, device, weights=None, *, order=False, contrast=False):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -78,13 +79,16 @@ def load(key, device, weights=None, *, order=False):
     if any(len(ids) != 1 for ids in tokens) or tokens[0] == tokens[1]:
         raise ValueError("Each answer must be one distinct token")
     answers = tuple(i[0] for i in tokens)
+    if order and contrast:
+        raise ValueError("Choose one panel at a time")
+    panel = contrast_prompts() if contrast else (order_prompts() if order else prompts())
     encoded = [
         tokenizer.apply_chat_template(
             [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
             tokenize=True,
             add_generation_prompt=True,
         )
-        for prompt in (order_prompts() if order else prompts())
+        for prompt in panel
     ]
     if not all(0 < len(x) <= 512 for x in encoded) or tokenizer.eos_token_id is None:
         raise ValueError("Unexpected chat format or context length")
@@ -178,7 +182,9 @@ def direct(loaded, index, adapter=None):
             handle.remove()
 
 
-def encode(key, directory, weights=None, device="cpu", batch_size=16, *, order=False):
+def encode(
+    key, directory, weights=None, device="cpu", batch_size=16, *, order=False, contrast=False
+):
     import numpy as np
     import torch
     import transformers
@@ -190,7 +196,7 @@ def encode(key, directory, weights=None, device="cpu", batch_size=16, *, order=F
     if path.exists():
         raise FileExistsError(path)
     torch.set_float32_matmul_precision("highest")
-    loaded = load(key, device, weights, order=order)
+    loaded = load(key, device, weights, order=order, contrast=contrast)
     data = extract(loaded, batch_size)
     spec = MODELS[key]
     info = {
@@ -207,6 +213,8 @@ def encode(key, directory, weights=None, device="cpu", batch_size=16, *, order=F
     }
     if order:
         info["order_cases"] = file_digest(Path(__file__).with_name("order_cases.py"))
+    if contrast:
+        info["contrast_cases"] = file_digest(Path(__file__).with_name("contrast_cases.py"))
     with path.with_suffix(".tmp").open("wb") as f:
         np.savez(f, **data, info=json.dumps(info, sort_keys=True))
     path.with_suffix(".tmp").replace(path)
