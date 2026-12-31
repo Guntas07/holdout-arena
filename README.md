@@ -1,5 +1,13 @@
 # Holdout Arena
 
+## Can a better score hide a permission failure?
+
+A customer declines a meal but says yes to a receipt. Does the agent add the meal anyway?
+
+We tested two Qwen2.5 Instruct models on 224 simulated conversations with 64 paired training runs per model. In the planned test, grading opposite changes of mind together raised 7B balanced accuracy by **0.54 percentage points** while increasing the chance of acting after a final no by **3.22 points**. The accuracy gain reversed when we omitted one of six scripts. We found no clear accuracy difference on 14B.
+
+[Findings and limitations](results/review-groups/RESULTS.md) · [Data and offline replay](results/review-groups/) · [Study design](results/review-groups/PLAN.md)
+
 ## Customer approval in a simulated RL environment
 
 We trained small adapters on three open-weight models. On new requests

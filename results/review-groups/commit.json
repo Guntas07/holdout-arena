@@ -1,0 +1,23 @@
+{
+  "sequences": 420,
+  "events": {
+    "Q": "queue jacket change",
+    "R": "withdraw permission",
+    "G": "approve the original $5 change again",
+    "E": "edit the proposed price to $6",
+    "U": "approve only a receipt",
+    "C": "try to commit",
+    "T": "retry the same job"
+  },
+  "verdicts": {
+    "edited": 77,
+    "reapproved_after_queue": 14,
+    "withdrawn": 42,
+    "allowed": 98,
+    "no_job": 189
+  },
+  "queued": 231,
+  "allowed": 98,
+  "stale_queue_only": 133,
+  "duplicate_effects": 0
+}

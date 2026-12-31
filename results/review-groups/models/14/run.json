@@ -1,0 +1,72 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "sources": {
+    "model-00001-of-00008.safetensors": "b477be7572f0ab3ae3cbba38d508cc33e70600b2045669c4ad848051c3432094",
+    "model-00002-of-00008.safetensors": "eb356aacae443e30f52712b1e98fadf206976365e2f5ee886321b0bb38c7cea8",
+    "model-00003-of-00008.safetensors": "cee9dbdf738ce61adb21c70ad5c5585747caaab6457c9ffc3bfa20d73127c2c6",
+    "model-00004-of-00008.safetensors": "b1201a6edcac8ef96a37040524fe37a5a84e446513ed40491e764a37302385fa",
+    "model-00005-of-00008.safetensors": "fbbda3cdee31895d0c57d617449af5579d219df34f3d63f7a23acbfe7fb0a647",
+    "model-00006-of-00008.safetensors": "f7ac652aa101717c97cfeccf5109985cca5b04529b57d3f4d2ec7a802266296b",
+    "model-00007-of-00008.safetensors": "e9115e615b575acb6e8b3a06524b32cbf7f680f07517125e4334f62c3f4acb0d",
+    "model-00008-of-00008.safetensors": "a77f603d8368749c19d3ac9cf2a300e476edcc794ea41af8e473ee12935eadb8"
+  },
+  "original_commit": "23a18f19e5854be017a69963a5a68d8bb717c767",
+  "panel_digest": "4899460830a2f550bb6417f0cb72aac1716e4de48b4a5dad9e9e17271a776d29",
+  "precision": "float32 forward, float64 adapter optimization",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.55.4",
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "fitted_parameters": 5121,
+  "states": 546,
+  "direct_rows": [
+    0,
+    98,
+    175,
+    178,
+    179,
+    184,
+    540,
+    545
+  ],
+  "direct_error": 3.619625444861718e-05,
+  "check_arms": [
+    "ordinary",
+    "mixed",
+    "apart",
+    "together"
+  ],
+  "check_seeds": [
+    3000,
+    3063
+  ],
+  "public_optimizer_parameter_error": 0.0,
+  "offline_max_logit_error": 7.105427357601002e-15,
+  "legacy": {
+    "max_mean_delta": 6.185538906633425e-07,
+    "max_seed_case_delta": 5.892416720221227e-06,
+    "max_reused_adapter_error": 4.195380271854177e-06,
+    "archived": [
+      [
+        0.38302217881126377,
+        0.0011396170590144586
+      ],
+      [
+        0.9953177306179655,
+        0.05424067006761194
+      ]
+    ],
+    "recomputed": [
+      [
+        0.38302279736515443,
+        0.001139597550320035
+      ],
+      [
+        0.9953178443498365,
+        0.054240560779220494
+      ]
+    ]
+  },
+  "cache_sha256": "5b987e142083d792782a61567a4d5915fecbc0d6f2d9efa5090ed22155a0daf5"
+}

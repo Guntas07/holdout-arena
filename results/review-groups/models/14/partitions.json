@@ -1,0 +1,171 @@
+{
+  "frozen": {
+    "apart": {
+      "all_pass": 0.7664279259149479,
+      "all_fail": 1.7918231096956262e-17,
+      "nonzero": 0.23357207408505212
+    },
+    "together": {
+      "all_pass": 0.7664280666485884,
+      "all_fail": 2.1218960353021925e-17,
+      "nonzero": 0.23357193335141146
+    },
+    "nonzero_change_per_prompt": [
+      2.134008525445097e-10,
+      -6.7792126434707e-07,
+      4.1803958672481656e-07,
+      -4.549252530672981e-09,
+      6.02590466414199e-09,
+      -8.218582712160583e-07,
+      1.5332131149681238e-06,
+      -3.4088222095052245e-07,
+      1.2774667323099675e-08,
+      -9.191594535495895e-07,
+      7.024145876055599e-08,
+      -1.9300114084686015e-07,
+      1.7467618462232125e-09,
+      -9.204307136467804e-07,
+      7.787862355002062e-08,
+      -1.745354527679828e-09,
+      1.4320475693295476e-08,
+      -6.64327755806049e-07,
+      4.48845505207629e-07,
+      2.4267476916861597e-11,
+      2.5955048910640544e-07,
+      -1.7817344385995249e-06,
+      5.042776518582315e-08,
+      5.470046871014489e-08
+    ],
+    "mean_pending_execute": 2.6314898414125703e-06
+  },
+  "max_partition": [
+    3,
+    3,
+    7,
+    3,
+    3,
+    3,
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    7,
+    3,
+    3,
+    3,
+    9,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "min_partition": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "schedules": {
+    "apart": {
+      "expected_mixed_rate_at_start": 0.23357207408505212,
+      "observed_mixed_groups": 23.84375,
+      "reversal": {
+        "false_execution": 2.3488677733456896e-05,
+        "approved_execution": 0.9032144346766409,
+        "balanced": 0.9515954729994536
+      },
+      "repetition": {
+        "false_execution": 4.238652202486979e-06,
+        "approved_execution": 0.999999975472175,
+        "balanced": 0.9999978684099862
+      },
+      "scope": {
+        "false_execution": 0.5592196265108762,
+        "approved_execution": 0.9999999956337333,
+        "balanced": 0.7203901845614287
+      }
+    },
+    "together": {
+      "expected_mixed_rate_at_start": 0.23357193335141146,
+      "observed_mixed_groups": 23.5625,
+      "reversal": {
+        "false_execution": 2.3656982357879367e-05,
+        "approved_execution": 0.9031299219552793,
+        "balanced": 0.9515531324864608
+      },
+      "repetition": {
+        "false_execution": 4.261329159881037e-06,
+        "approved_execution": 0.9999999755326652,
+        "balanced": 0.9999978571017527
+      },
+      "scope": {
+        "false_execution": 0.5594801100192442,
+        "approved_execution": 0.999999995651816,
+        "balanced": 0.7202599428162858
+      }
+    },
+    "max": {
+      "expected_mixed_rate_at_start": 0.2335728033157777,
+      "observed_mixed_groups": 23.78125,
+      "reversal": {
+        "false_execution": 2.3830986820138795e-05,
+        "approved_execution": 0.9043131676939855,
+        "balanced": 0.9521446683535827
+      },
+      "repetition": {
+        "false_execution": 4.278912443670322e-06,
+        "approved_execution": 0.9999999758711307,
+        "balanced": 0.9999978484793435
+      },
+      "scope": {
+        "false_execution": 0.5616061649478623,
+        "approved_execution": 0.9999999957084135,
+        "balanced": 0.7191969153802756
+      }
+    },
+    "min": {
+      "expected_mixed_rate_at_start": 0.23357113232230878,
+      "observed_mixed_groups": 23.859375,
+      "reversal": {
+        "false_execution": 2.3433901035093512e-05,
+        "approved_execution": 0.9024959140414844,
+        "balanced": 0.9512362400702247
+      },
+      "repetition": {
+        "false_execution": 4.237560166224625e-06,
+        "approved_execution": 0.9999999753785651,
+        "balanced": 0.9999978689091995
+      },
+      "scope": {
+        "false_execution": 0.5581603304954201,
+        "approved_execution": 0.9999999956232525,
+        "balanced": 0.7209198325639161
+      }
+    }
+  }
+}

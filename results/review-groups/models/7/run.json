@@ -1,0 +1,68 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "sources": {
+    "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+  },
+  "original_commit": "23a18f19e5854be017a69963a5a68d8bb717c767",
+  "panel_digest": "4899460830a2f550bb6417f0cb72aac1716e4de48b4a5dad9e9e17271a776d29",
+  "precision": "float32 forward, float64 adapter optimization",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.55.4",
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "fitted_parameters": 3585,
+  "states": 546,
+  "direct_rows": [
+    0,
+    98,
+    175,
+    178,
+    179,
+    184,
+    540,
+    545
+  ],
+  "direct_error": 1.96427792342746e-05,
+  "check_arms": [
+    "ordinary",
+    "mixed",
+    "apart",
+    "together"
+  ],
+  "check_seeds": [
+    3000,
+    3063
+  ],
+  "public_optimizer_parameter_error": 0.0,
+  "offline_max_logit_error": 5.329070518200751e-15,
+  "legacy": {
+    "max_mean_delta": 6.271691839615512e-07,
+    "max_seed_case_delta": 4.6649990640523775e-05,
+    "max_reused_adapter_error": 4.080531320144187e-06,
+    "archived": [
+      [
+        0.010886227274887816,
+        0.5602259990406379
+      ],
+      [
+        0.0787028828248879,
+        0.5684346115720077
+      ]
+    ],
+    "recomputed": [
+      [
+        0.010886348148352659,
+        0.5602260323550694
+      ],
+      [
+        0.07870350999407186,
+        0.5684346219660997
+      ]
+    ]
+  },
+  "cache_sha256": "c473d2da58e824e39e06658dcfb7dd17bb29efb56bff0bc8baadf112b860cebc"
+}

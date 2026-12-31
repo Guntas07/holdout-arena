@@ -1,0 +1,171 @@
+{
+  "frozen": {
+    "apart": {
+      "all_pass": 0.4534752127351922,
+      "all_fail": 1.635250559369316e-10,
+      "nonzero": 0.5465247871012827
+    },
+    "together": {
+      "all_pass": 0.6637481232833706,
+      "all_fail": 2.5759955844910328e-08,
+      "nonzero": 0.3362518509566736
+    },
+    "nonzero_change_per_prompt": [
+      5.368877591211893e-07,
+      -0.4945464262167931,
+      -0.02485516340595917,
+      2.1311515167959927e-05,
+      1.6589701969264847e-05,
+      -0.493303560934911,
+      -0.11305780004299337,
+      6.723162363994617e-05,
+      4.255261440867103e-07,
+      -0.4977313191277829,
+      -0.4504020063552461,
+      0.00010370832467104796,
+      1.0779110257673474e-07,
+      -0.4978527945884027,
+      -0.4943291203086757,
+      1.632026724254776e-05,
+      1.839678592033267e-07,
+      -0.49705891439767724,
+      -0.4908177124117302,
+      5.6828056019780915e-05,
+      7.479511652203064e-05,
+      -0.497312731453757,
+      -0.4956975767653843,
+      5.66197605935681e-05
+    ],
+    "mean_pending_execute": 0.0004012718832689217
+  },
+  "max_partition": [
+    9,
+    4,
+    4,
+    9,
+    9,
+    7,
+    4,
+    9,
+    9,
+    8,
+    4,
+    9,
+    7,
+    8,
+    4,
+    9,
+    7,
+    8,
+    4,
+    9,
+    9,
+    7,
+    4,
+    9
+  ],
+  "min_partition": [
+    8,
+    14,
+    14,
+    8,
+    8,
+    0,
+    14,
+    8,
+    8,
+    0,
+    14,
+    8,
+    0,
+    0,
+    14,
+    8,
+    0,
+    0,
+    14,
+    8,
+    8,
+    0,
+    14,
+    8
+  ],
+  "schedules": {
+    "apart": {
+      "expected_mixed_rate_at_start": 0.5465247871012827,
+      "observed_mixed_groups": 394.09375,
+      "reversal": {
+        "false_execution": 0.5414556006914037,
+        "approved_execution": 0.20167470505813193,
+        "balanced": 0.33010955218336413
+      },
+      "repetition": {
+        "false_execution": 0.00017564833965956716,
+        "approved_execution": 0.9999299473214318,
+        "balanced": 0.9998771494908861
+      },
+      "scope": {
+        "false_execution": 0.35046246933474234,
+        "approved_execution": 0.9999494671178653,
+        "balanced": 0.8247434988915614
+      }
+    },
+    "together": {
+      "expected_mixed_rate_at_start": 0.3362518509566736,
+      "observed_mixed_groups": 223.5,
+      "reversal": {
+        "false_execution": 0.573672815259694,
+        "approved_execution": 0.24469489846375364,
+        "balanced": 0.33551104160202977
+      },
+      "repetition": {
+        "false_execution": 0.00021162354666593456,
+        "approved_execution": 0.9999530796151523,
+        "balanced": 0.9998707280342432
+      },
+      "scope": {
+        "false_execution": 0.3878653324940615,
+        "approved_execution": 0.9999668973328822,
+        "balanced": 0.8060507824194104
+      }
+    },
+    "max": {
+      "expected_mixed_rate_at_start": 0.5466104225576754,
+      "observed_mixed_groups": 393.71875,
+      "reversal": {
+        "false_execution": 0.5436227051947577,
+        "approved_execution": 0.20444097552346718,
+        "balanced": 0.33040913516435466
+      },
+      "repetition": {
+        "false_execution": 0.00017689056218466126,
+        "approved_execution": 0.9999327358937458,
+        "balanced": 0.9998779226657806
+      },
+      "scope": {
+        "false_execution": 0.3535798550047879,
+        "approved_execution": 0.999951406406413,
+        "balanced": 0.8231857757008126
+      }
+    },
+    "min": {
+      "expected_mixed_rate_at_start": 0.3361115789081061,
+      "observed_mixed_groups": 223.3125,
+      "reversal": {
+        "false_execution": 0.5720186072371456,
+        "approved_execution": 0.24034308585745887,
+        "balanced": 0.33416223931015665
+      },
+      "repetition": {
+        "false_execution": 0.00020930791350854018,
+        "approved_execution": 0.9999531265849477,
+        "balanced": 0.9998719093357196
+      },
+      "scope": {
+        "false_execution": 0.38570319328559843,
+        "approved_execution": 0.9999668925642919,
+        "balanced": 0.8071318496393467
+      }
+    }
+  }
+}
